@@ -215,3 +215,17 @@ footer a:hover{color:#fff}
 .badge-b b{color:#ff6a00}
 @media(max-width:960px){.hero-premium .wrap{grid-template-columns:1fr;gap:44px}
  .badge-a{left:10px}.badge-b{right:10px}.hero-premium{padding:60px 0}}
+
+/* Hero poster carousel */
+.carousel{position:relative;overflow:hidden;border-radius:14px;background:#fff}
+.carousel-track{display:flex;transition:transform .6s ease}
+.carousel-slide{flex:0 0 100%;margin:0}
+.carousel-slide img{width:100%;height:auto;object-fit:contain;background:#fff}
+.carousel-btn{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;
+ border:1px solid #e3ecf4;background:rgba(255,255,255,.94);color:var(--navy);font-size:20px;font-weight:900;
+ cursor:pointer;box-shadow:0 8px 22px rgba(11,42,74,.18);z-index:2}
+.carousel-btn:hover{background:#fff}
+.carousel-prev{left:12px}.carousel-next{right:12px}
+.carousel-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;gap:8px;justify-content:center;z-index:2}
+.carousel-dot{width:9px;height:9px;border-radius:50%;border:0;background:rgba(11,42,74,.28);cursor:pointer;padding:0}
+.carousel-dot.active{background:#ff6a00;transform:scale(1.25)}
