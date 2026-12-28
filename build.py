@@ -27,6 +27,7 @@ CSS = (ROOT / "assets/css/style.css").read_text(encoding="utf-8")
 JS = (ROOT / "assets/js/main.js").read_text(encoding="utf-8")
 
 def header(active, title, desc):
+    canonical = "https://tavenrox.com/" if active == "index.html" else f"https://tavenrox.com/{active}"
     menu = "\n".join(
         f'<a href="{href}"{" class=active" if href == active else ""}>{name}</a>' for name, href in NAV)
     return f"""<!DOCTYPE html>
@@ -40,6 +41,10 @@ def header(active, title, desc):
 <meta property="og:site_name" content="Tavenrox">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
+<link rel="canonical" href="{canonical}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="https://tavenrox.com/assets/img/packaging-line-1024.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <style>__INLINE_CSS__</style>
@@ -127,29 +132,35 @@ def spec_table(rows):
 
 # ---------------- Home ----------------
 home = f"""
-<div class="hero"><div class="wrap">
+<div class="hero-premium"><div class="wrap">
 <div>
-<div class="eyebrow">Automatic Packaging Equipment</div>
-<h1>Filling, Capping &amp; Complete Packaging Lines, Built Around Your Product.</h1>
-<p class="sub">Tavenrox supplies automatic filling machines, capping machines, labeling machines and
-turnkey packaging lines for food &amp; beverage, daily chemicals, pharmaceuticals and chemical products.</p>
+<div class="eyebrow">Premium Packaging Machinery · Factory Direct</div>
+<h1>Stable Filling. Clean Sealing. <em>Zero Production Headaches.</em></h1>
+<p class="sub">For brands that cannot afford downtime: Tavenrox automatic filling, capping and
+complete packaging lines — engineered in our large-scale China factory, configured around your
+product, bottle and capacity.</p>
+<ul class="pain-list">
+<li><span class="tick">✓</span><span><b>Inconsistent filling volume?</b> Precise dosing, bottle after bottle — no giveaway, no underfill complaints.</span></li>
+<li><span class="tick">✓</span><span><b>Slow changeovers eating your shift?</b> Quick size adjustment for new bottles, caps and volumes.</span></li>
+<li><span class="tick">✓</span><span><b>Leaking caps and messy lines?</b> Consistent sealing torque and anti-drip filling keep every bottle shelf-ready.</span></li>
+<li><span class="tick">✓</span><span><b>Rising labor costs?</b> Automate from unscrambling to labeling — one line, minimal operators.</span></li>
+</ul>
 <div class="hero-actions">
-<a class="btn btn-accent" href="products.html">Explore Machines</a>
 <a class="btn btn-quote" href="contact.html">Get a Quote</a>
+<a class="btn btn-outline" href="{WA}" target="_blank" rel="noopener">Chat on WhatsApp</a>
 </div>
-<div class="hero-points">
-<span><b>Liquid · Paste · Powder · Granule</b>All material types</span>
-<span><b>Semi-Auto to Full Lines</b>Scale at your pace</span>
-<span><b>Configured Per Project</b>Bottle, volume &amp; capacity matched</span>
+<p class="hero-trust">Trusted by producers in <b>80+ countries</b> who have visited our factory</p>
 </div>
+<div class="poster">
+<div class="poster-frame">
+<img src="assets/img/packaging-line-1024.webp"
+srcset="assets/img/packaging-line-640.webp 640w, assets/img/packaging-line-1024.webp 1024w"
+sizes="(max-width:960px) 100vw, 560px" alt="Tavenrox automatic filling and capping packaging line"
+width="1024" height="746" fetchpriority="high" decoding="async">
 </div>
-<aside><img class="hero-img" src="assets/img/packaging-line-1024.webp" srcset="assets/img/packaging-line-640.webp 640w, assets/img/packaging-line-1024.webp 1024w" sizes="(max-width:960px) 100vw, 520px" alt="Tavenrox automatic packaging line" width="1024" height="746" fetchpriority="high" decoding="async"><div class="hero-card" style="margin-top:22px"><h2 class="hero-card-title">What we build</h2><ul>
-<li>Filling Machines <b>Liquid / Paste / Powder</b></li>
-<li>Capping Machines <b>Screw / Press / Pump caps</b></li>
-<li>Labeling Machines <b>Round / Flat / Double-side</b></li>
-<li>Packaging Lines <b>Unscrambler → Filling → Capping → Labeling</b></li>
-<li>Custom Automation <b>Per your process</b></li>
-</ul></div></aside>
+<div class="poster-badge badge-a"><b>80+ Countries</b><span>Customers visited our factory</span></div>
+<div class="poster-badge badge-b"><b>100% Tested</b><span>Before shipment</span></div>
+</div>
 </div></div>
 
 
@@ -452,7 +463,7 @@ pages = ["index.html", "products.html", "filling-machines.html", "capping-machin
          "labeling-machines.html", "packaging-lines.html", "about.html", "contact.html"]
 # Custom domain: tavenrox.com (CNAME file preserved from existing site).
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-sitemap += "".join(f"  <url><loc>https://tavenrox.com/{p}</loc></url>\n" for p in pages) + "</urlset>\n"
+sitemap += "".join(f"  <url><loc>{'https://tavenrox.com/' if p=='index.html' else f'https://tavenrox.com/{p}'}</loc></url>\n" for p in pages) + "</urlset>\n"
 (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
 (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://tavenrox.com/sitemap.xml\n", encoding="utf-8")
 (ROOT / "llms.txt").write_text(
