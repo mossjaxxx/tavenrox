@@ -31,12 +31,14 @@ def header(active, title, desc):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title} | {BRAND} Packaging Machinery</title>
+<title>Tavenrox | {title}</title>
 <meta name="description" content="{desc}">
-<meta property="og:title" content="{title} | {BRAND}">
+<meta property="og:title" content="Tavenrox | {title}">
+<meta property="og:site_name" content="Tavenrox">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23081426'/><text x='50' y='68' font-size='58' font-family='Arial' font-weight='900' fill='%23f97316' text-anchor='middle'>T</text></svg>">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"{BRAND}","email":"{EMAIL}","telephone":"{PHONE_DISPLAY}","description":"Automatic filling machines, capping machines, labeling machines and complete packaging lines."}}</script>
 </head>
@@ -380,7 +382,7 @@ and support installation, training and spare parts after delivery.</p>
  [],"contact.html","Contact support →")}
 </div></div></div></section>
 {cta_band()}"""
-page("about.html", "About Tavenrox",
+page("about.html", "About Us",
      "About Tavenrox packaging machinery: automatic filling, capping, labeling machines and complete packaging lines configured per project.", about)
 
 # ---------------- Contact ----------------
