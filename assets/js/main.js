@@ -45,3 +45,32 @@ document.addEventListener("DOMContentLoaded", function () {
       "&body=" + encodeURIComponent(inquiryText());
   });
 });
+
+// Hero poster carousel: auto-play, arrows, dots, pause on hover/touch
+(function () {
+  var car = document.querySelector('.carousel');
+  if (!car) return;
+  var track = car.querySelector('.carousel-track');
+  var slides = car.querySelectorAll('.carousel-slide');
+  var dotsBox = car.querySelector('.carousel-dots');
+  var i = 0, timer = null;
+  slides.forEach(function (_, n) {
+    var d = document.createElement('button');
+    d.className = 'carousel-dot' + (n === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Show image ' + (n + 1));
+    d.addEventListener('click', function () { go(n); restart(); });
+    dotsBox.appendChild(d);
+  });
+  var dots = dotsBox.children;
+  function go(n) {
+    i = (n + slides.length) % slides.length;
+    track.style.transform = 'translateX(-' + i * 100 + '%)';
+    for (var k = 0; k < dots.length; k++) dots[k].classList.toggle('active', k === i);
+  }
+  function restart() { clearInterval(timer); timer = setInterval(function () { go(i + 1); }, 4000); }
+  car.querySelector('.carousel-prev').addEventListener('click', function () { go(i - 1); restart(); });
+  car.querySelector('.carousel-next').addEventListener('click', function () { go(i + 1); restart(); });
+  car.addEventListener('mouseenter', function () { clearInterval(timer); });
+  car.addEventListener('mouseleave', restart);
+  restart();
+})();
