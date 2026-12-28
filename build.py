@@ -23,6 +23,9 @@ ICONS = {
  "shield": '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>',
 }
 
+CSS = (ROOT / "assets/css/style.css").read_text(encoding="utf-8")
+JS = (ROOT / "assets/js/main.js").read_text(encoding="utf-8")
+
 def header(active, title, desc):
     menu = "\n".join(
         f'<a href="{href}"{" class=active" if href == active else ""}>{name}</a>' for name, href in NAV)
@@ -39,7 +42,7 @@ def header(active, title, desc):
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/style.css">
+<style>__INLINE_CSS__</style>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"{BRAND}","email":"{EMAIL}","telephone":"{PHONE_DISPLAY}","description":"Automatic filling machines, capping machines, labeling machines and complete packaging lines."}}</script>
 </head>
 <body>
@@ -48,28 +51,30 @@ def header(active, title, desc):
 <span><a href="mailto:{EMAIL}">{EMAIL}</a> &nbsp;|&nbsp; <a href="{WA}" target="_blank" rel="noopener">WhatsApp {PHONE_DISPLAY}</a></span>
 </div></div>
 <header class="site"><div class="wrap nav">
-<a href="index.html" aria-label="Tavenrox home"><img class="logo-img" src="assets/img/logo.png" alt="TAVENROX Packaging Machinery"></a>
+<a href="index.html" aria-label="Tavenrox home"><img class="logo-img" src="assets/img/logo.png" alt="TAVENROX Packaging Machinery" width="420" height="96"></a>
 <nav class="menu">{menu}</nav>
 <a class="btn btn-quote nav-cta" href="contact.html">Get a Quote</a>
 <button class="burger" aria-label="Menu">☰</button>
 </div></header>
+<main>
 """
 
 FOOTER = f"""
+</main>
 <footer><div class="wrap">
 <div class="foot-grid">
-<div><a href="index.html" aria-label="Tavenrox home"><img class="logo-img-footer" src="assets/img/logo-white.png" alt="TAVENROX Packaging Machinery"></a>
+<div><a href="index.html" aria-label="Tavenrox home"><img class="logo-img-footer" src="assets/img/logo-white.png" alt="TAVENROX Packaging Machinery" width="420" height="96" loading="lazy" decoding="async"></a>
 <p style="margin-top:16px">Automatic filling machines, capping machines, labeling machines and complete packaging lines — configured around your product, bottle and capacity.</p></div>
-<div><h4>Products</h4><ul>
+<div><p class="foot-title">Products</p><ul>
 <li><a href="filling-machines.html">Filling Machines</a></li>
 <li><a href="capping-machines.html">Capping Machines</a></li>
 <li><a href="labeling-machines.html">Labeling Machines</a></li>
 <li><a href="packaging-lines.html">Packaging Lines</a></li></ul></div>
-<div><h4>Company</h4><ul>
+<div><p class="foot-title">Company</p><ul>
 <li><a href="about.html">About Tavenrox</a></li>
 <li><a href="products.html">All Products</a></li>
 <li><a href="contact.html">Contact &amp; Quote</a></li></ul></div>
-<div><h4>Contact</h4><ul>
+<div><p class="foot-title">Contact</p><ul>
 <li>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></li>
 <li>WhatsApp / Tel: <a href="{WA}" target="_blank" rel="noopener">{PHONE_DISPLAY}</a></li>
 <li>Send your material, bottle and target capacity — we reply with a configuration and quotation.</li></ul></div>
@@ -78,22 +83,28 @@ FOOTER = f"""
 <span>Filling · Capping · Labeling · Packaging Lines</span></div>
 </div></footer>
 <a class="wa-float" href="{WA}?text=Hello%20Tavenrox%2C%20I%20would%20like%20a%20quotation%20for%20packaging%20machinery." target="_blank" rel="noopener">💬 WhatsApp Us</a>
-<script src="assets/js/main.js"></script>
+<script>__INLINE_JS__</script>
 </body></html>"""
 
 def page(active, title, desc, body):
-    (ROOT / active).write_text(header(active, title, desc) + body + FOOTER, encoding="utf-8")
+    html = (header(active, title, desc) + body + FOOTER)
+    html = html.replace("__INLINE_CSS__", CSS).replace("__INLINE_JS__", JS)
+    (ROOT / active).write_text(html, encoding="utf-8")
     print("built", active)
 
 def card(icon, title, text, items, href, cta="View machines →", img=None):
     lis = "".join(f"<li>{i}</li>" for i in items)
     if cta.lower().startswith("get a quote"):
-        cta_html = f'<a class="btn btn-quote btn-sm" href="{href}">Get a Quote</a>'
+        cta_html = f'<a class="btn btn-quote btn-sm" href="{href}" aria-label="Get a Quote for {title}">Get a Quote</a>'
     else:
-        cta_html = f'<a class="more" href="{href}">{cta}</a>'
-    img_html = f'<img class="card-img" src="assets/img/{img}" alt="{title}" loading="lazy">' if img else f'<div class="icon">{ICONS[icon]}</div>'
+        cta_html = f'<a class="more" href="{href}" aria-label="{cta} {title}">{cta}</a>'
+    stem = img.rsplit('.', 1)[0] if img else ''
+    img_html = (f'<img class="card-img" src="assets/img/{stem}-640.webp" '
+                f'srcset="assets/img/{stem}-640.webp 640w, assets/img/{stem}-1024.webp 1024w" '
+                f'sizes="(max-width:620px) 100vw, (max-width:960px) 50vw, 360px" '
+                f'alt="{title}" width="640" height="480" loading="lazy" decoding="async">') if img else f'<div class="icon">{ICONS[icon]}</div>'
     return f"""<article class="card">{img_html}
-<h3>{title}</h3><p>{text}</p><ul>{lis}</ul>{cta_html}</article>"""
+<h2 class="card-title">{title}</h2><p>{text}</p><ul>{lis}</ul>{cta_html}</article>"""
 
 def page_hero(crumb, title, text):
     return f"""<div class="page-hero"><div class="wrap">
@@ -132,7 +143,7 @@ turnkey packaging lines for food &amp; beverage, daily chemicals, pharmaceutical
 <span><b>Configured Per Project</b>Bottle, volume &amp; capacity matched</span>
 </div>
 </div>
-<aside><img class="hero-img" src="assets/img/packaging-line.jpg" alt="Tavenrox automatic packaging line"><div class="hero-card" style="margin-top:22px"><h3>What we build</h3><ul>
+<aside><img class="hero-img" src="assets/img/packaging-line-1024.webp" srcset="assets/img/packaging-line-640.webp 640w, assets/img/packaging-line-1024.webp 1024w" sizes="(max-width:960px) 100vw, 520px" alt="Tavenrox automatic packaging line" width="1024" height="746" fetchpriority="high" decoding="async"><div class="hero-card" style="margin-top:22px"><h2 class="hero-card-title">What we build</h2><ul>
 <li>Filling Machines <b>Liquid / Paste / Powder</b></li>
 <li>Capping Machines <b>Screw / Press / Pump caps</b></li>
 <li>Labeling Machines <b>Round / Flat / Double-side</b></li>
@@ -165,7 +176,7 @@ running, inspect build quality and discuss their production lines face to face.<
 <a class="btn btn-accent" href="about.html">Visit Our Factory Story</a>
 <a class="btn btn-outline" href="contact.html">Book a Factory Visit</a>
 </div></div>
-<img src="assets/img/automatic-line.jpg" alt="Tavenrox automatic packaging production line in the factory" loading="lazy">
+<img src="assets/img/automatic-line-1024.webp" srcset="assets/img/automatic-line-640.webp 640w, assets/img/automatic-line-1024.webp 1024w" sizes="(max-width:960px) 100vw, 560px" alt="Tavenrox automatic packaging production line in the factory" width="1024" height="762" loading="lazy" decoding="async">
 </div></div></section>
 
 <section class="soft"><div class="wrap">
@@ -257,7 +268,11 @@ page("products.html", "Products — Filling, Capping, Labeling, Packaging Lines"
 def category(fname, crumb, title, desc, intro, cards, specs, tags, img=None):
     cards_html = "".join(card(*c) for c in cards)
     tags_html = "".join(f'<span class="tag">{t}</span>' for t in tags)
-    hero_img = f'<div class="wrap"><img class="page-hero-img" src="assets/img/{img}" alt="{title}"></div>' if img else ""
+    stem = img.rsplit('.', 1)[0] if img else ''
+    hero_img = (f'<div class="wrap"><img class="page-hero-img" src="assets/img/{stem}-1024.webp" '
+                f'srcset="assets/img/{stem}-640.webp 640w, assets/img/{stem}-1024.webp 1024w" '
+                f'sizes="(max-width:1240px) 100vw, 1152px" alt="{title}" width="1024" height="768" '
+                f'fetchpriority="high" decoding="async"></div>') if img else ""
     body = page_hero(crumb, title, intro) + hero_img + f"""
 <section><div class="wrap">
 <div class="tags">{tags_html}</div>

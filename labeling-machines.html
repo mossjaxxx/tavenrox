@@ -11,7 +11,189 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/style.css">
+<style>:root{
+  --navy:#081426; --navy2:#0d2138; --steel:#12304f; --accent:#f97316; --accent2:#ffb020;
+  --ink:#14202e; --muted:#5b6b7c; --line:#e3e9f0; --bg:#ffffff; --soft:#f4f7fa; --radius:14px;
+  --shadow:0 18px 45px rgba(8,20,38,.14); --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px;transition:.2s;border:2px solid transparent;cursor:pointer}
+.btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 10px 26px rgba(249,115,22,.35)}
+.btn-accent:hover{transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-outline{border-color:var(--line);color:var(--ink);background:#fff}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--accent)}
+h1{font-size:clamp(38px,5.4vw,64px);line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.15;letter-spacing:-.015em}
+h3{font-size:20px;line-height:1.3}
+.lead{font-size:18px;color:var(--muted);max-width:720px}
+section{padding:88px 0}
+.section-head{max-width:760px;margin-bottom:48px}
+.section-head p{color:var(--muted);margin-top:14px;font-size:17px}
+
+/* Header */
+.topbar{background:var(--navy);color:#c7d5e4;font-size:13px;padding:8px 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.topbar a:hover{color:#fff}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{font-size:27px;font-weight:900;letter-spacing:.06em;color:var(--navy)}
+.logo span{color:var(--accent)}
+.logo small{display:block;font-size:10px;letter-spacing:.34em;color:var(--muted);font-weight:700;margin-top:-4px}
+.menu{display:flex;gap:30px;font-weight:600;font-size:15px}
+.menu a{padding:8px 0;border-bottom:3px solid transparent}
+.menu a:hover,.menu a.active{color:var(--accent);border-color:var(--accent)}
+.nav-cta{padding:11px 22px}
+.burger{display:none;background:none;border:0;font-size:28px;cursor:pointer;color:var(--navy)}
+
+/* Hero */
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(249,115,22,.35),transparent 60%),linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--steel) 100%);color:#fff;padding:104px 0 92px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero p.sub{font-size:19px;color:#c7d5e4;margin:22px 0 34px;max-width:620px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.hero-points{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap;color:#dbe7f3;font-size:14px;font-weight:600}
+.hero-points b{color:#fff;display:block;font-size:16px}
+.hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:30px;backdrop-filter:blur(6px)}
+.hero-card h3{margin-bottom:18px}
+.hero-card li{list-style:none;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:14px;color:#dbe7f3;font-size:15px}
+.hero-card li:last-child{border:0}
+.hero-card li b{color:#fff;text-align:right}
+
+/* Cards & grids */
+.grid{display:grid;gap:26px}
+.grid-2{grid-template-columns:repeat(2,1fr)} .grid-3{grid-template-columns:repeat(3,1fr)} .grid-4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:.22s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:transparent}
+.card .icon{width:58px;height:58px;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--steel));display:grid;place-items:center;margin-bottom:20px}
+.card .icon svg{width:30px;height:30px;stroke:var(--accent2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--muted);margin:10px 0 18px;font-size:15px}
+.card ul{list-style:none;color:var(--muted);font-size:14px;margin-bottom:20px}
+.card ul li{padding:5px 0 5px 20px;position:relative}
+.card ul li::before{content:"▸";position:absolute;left:0;color:var(--accent);font-weight:900}
+.more{font-weight:800;color:var(--accent);font-size:15px}
+.soft{background:var(--soft)}
+.dark{background:linear-gradient(135deg,var(--navy),var(--steel));color:#fff}
+.dark .lead,.dark p{color:#c7d5e4}
+
+/* Product rows / spec */
+.spec{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.spec th,.spec td{padding:15px 20px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+.spec th{background:var(--soft);width:34%;color:var(--navy)}
+.spec tr:last-child th,.spec tr:last-child td{border:0}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.tag{background:#fff3e8;color:#b45309;border:1px solid #fed7aa;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.steps{counter-reset:step}
+.step{position:relative;padding-left:76px}
+.step::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center}
+.step p{color:var(--muted);margin-top:8px}
+.dark .step p{color:#c7d5e4}
+
+/* Form */
+.form{background:#fff;border-radius:20px;padding:38px;box-shadow:var(--shadow);color:var(--ink)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-weight:700;font-size:14px;color:var(--navy)}
+input,select,textarea{padding:13px 15px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(249,115,22,.4);border-color:var(--accent)}
+.form-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* Footer / floating */
+footer{background:var(--navy);color:#aebfd2;padding:72px 0 0;font-size:15px}
+footer h4{color:#fff;margin-bottom:18px;font-size:16px;letter-spacing:.04em}
+footer li{list-style:none;padding:5px 0}
+footer a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:44px;padding-bottom:52px}
+.copy{border-top:1px solid rgba(255,255,255,.12);padding:22px 0;font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;background:#25d366;color:#fff;font-weight:800;padding:15px 24px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.28);display:flex;gap:9px;align-items:center}
+.wa-float:hover{transform:translateY(-2px)}
+.page-hero{background:linear-gradient(135deg,var(--navy),var(--steel));color:#fff;padding:78px 0 70px}
+.page-hero p{color:#c7d5e4;font-size:18px;max-width:720px;margin-top:16px}
+.crumb{font-size:13px;color:#93a9bf;margin-bottom:18px;letter-spacing:.05em}
+.crumb a:hover{color:#fff}
+
+@media(max-width:960px){
+  .hero .wrap{grid-template-columns:1fr}
+  .grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .menu{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 24px;gap:6px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  .menu.open{display:flex}.burger{display:block}.nav-cta{display:none}
+}
+@media(max-width:620px){
+  section{padding:62px 0}.grid-2,.grid-3,.grid-4,.form-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}.hero{padding:72px 0 64px}
+  .topbar .wrap{justify-content:center;text-align:center}
+}
+
+/* Product imagery */
+.hero-img{border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.25);width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}
+.card-img{border-radius:10px;margin:-8px -8px 20px;width:calc(100% + 16px);aspect-ratio:4/3;object-fit:cover;background:#fff}
+.page-hero-img{border-radius:18px;margin-top:36px;width:100%;max-height:460px;object-fit:cover;background:#fff;box-shadow:var(--shadow)}
+
+/* Brand logo + premium quote button */
+.logo-img{height:46px;width:auto}
+.logo-img-footer{height:44px;width:auto;background:#0b2a4a;border-radius:10px;padding:6px 12px}
+.btn-quote{background:var(--navy);color:#fff;padding:13px 26px;border-radius:10px;font-weight:700;letter-spacing:.04em;
+ box-shadow:0 10px 24px rgba(8,20,38,.28),inset 0 1px 0 rgba(255,255,255,.18);position:relative;overflow:hidden}
+.btn-quote::after{content:"→";margin-left:2px;transition:.2s}
+.btn-quote:hover{background:#0e2c4e;transform:translateY(-2px);box-shadow:0 16px 32px rgba(8,20,38,.34)}
+.btn-quote:hover::after{transform:translateX(4px)}
+
+/* Trust / endorsement */
+.stats{background:linear-gradient(90deg,#0b2a4a,#123a63);color:#fff;padding:54px 0}
+.stats .grid{text-align:center}
+.stat b{display:block;font-size:clamp(34px,4vw,50px);font-weight:900;letter-spacing:-.02em;color:#fff}
+.stat b em{font-style:normal;color:var(--accent2)}
+.stat span{color:#b9cddd;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.factory{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.factory img{border-radius:20px;box-shadow:var(--shadow);width:100%;aspect-ratio:4/3;object-fit:cover}
+.checks{list-style:none;margin-top:26px;display:grid;gap:16px}
+.checks li{padding-left:38px;position:relative;color:var(--muted)}
+.checks li b{color:var(--ink);display:block;font-size:16px}
+.checks li::before{content:"✓";position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;
+ background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:900;display:grid;place-items:center;font-size:14px}
+.case-card{border-top:5px solid var(--accent)}
+.case-card .where{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+@media(max-width:960px){.factory{grid-template-columns:1fr}.logo-img{height:38px}}
+
+/* Unified quote CTA across all pages */
+.btn-sm{padding:10px 20px;font-size:14px;border-radius:9px}
+.dark .btn-quote,.hero .btn-quote{background:#fff;color:var(--navy);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.dark .btn-quote:hover,.hero .btn-quote:hover{background:#eef4fb}
+.btn-quote.wa{background:#1faa55;color:#fff}
+.btn-quote.wa:hover{background:#178a45}
+
+/* Get a Quote — bright unified CTA (all pages) */
+.btn-quote{background:linear-gradient(135deg,#ff6a00 0%,#ff8a00 55%,#ffb020 100%) !important;color:#fff !important;
+ font-weight:800;letter-spacing:.03em;border:0;
+ box-shadow:0 10px 28px rgba(255,122,0,.48),0 0 0 1px rgba(255,150,40,.35),inset 0 1px 0 rgba(255,255,255,.45) !important;
+ animation:quoteGlow 2.6s ease-in-out infinite}
+.btn-quote:hover{background:linear-gradient(135deg,#ff7d14,#ffa01f 60%,#ffc233) !important;transform:translateY(-2px) scale(1.02);
+ box-shadow:0 16px 38px rgba(255,122,0,.58),0 0 0 1px rgba(255,170,60,.5),inset 0 1px 0 rgba(255,255,255,.5) !important}
+@keyframes quoteGlow{0%,100%{box-shadow:0 10px 28px rgba(255,122,0,.42),0 0 0 1px rgba(255,150,40,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+ 50%{box-shadow:0 12px 34px rgba(255,122,0,.62),0 0 22px rgba(255,150,40,.45),inset 0 1px 0 rgba(255,255,255,.45)}}
+.btn-quote.wa{background:linear-gradient(135deg,#17a34a,#25d366) !important;animation:none;
+ box-shadow:0 10px 28px rgba(37,211,102,.4),inset 0 1px 0 rgba(255,255,255,.4) !important}
+@media(prefers-reduced-motion:reduce){.btn-quote{animation:none}}
+
+/* Accessibility & performance fixes (Lighthouse) */
+.eyebrow{color:#c2410c}.dark .eyebrow,.hero .eyebrow{color:#ffb020}
+.more{color:#c2410c}.tag{color:#9a3412}
+:root{--muted:#46586b}
+.crumb{color:#c3d4e6}
+.hero-card-title{font-size:20px;margin-bottom:18px}
+.foot-title{color:#fff;margin-bottom:18px;font-size:16px;font-weight:700;letter-spacing:.04em}
+.card-title{font-size:20px;line-height:1.3}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TAVENROX","email":"jaxmo@tavenrox.com","telephone":"+86 158 1185 4803","description":"Automatic filling machines, capping machines, labeling machines and complete packaging lines."}</script>
 </head>
 <body>
@@ -20,7 +202,7 @@
 <span><a href="mailto:jaxmo@tavenrox.com">jaxmo@tavenrox.com</a> &nbsp;|&nbsp; <a href="https://wa.me/8615811854803" target="_blank" rel="noopener">WhatsApp +86 158 1185 4803</a></span>
 </div></div>
 <header class="site"><div class="wrap nav">
-<a href="index.html" aria-label="Tavenrox home"><img class="logo-img" src="assets/img/logo.png" alt="TAVENROX Packaging Machinery"></a>
+<a href="index.html" aria-label="Tavenrox home"><img class="logo-img" src="assets/img/logo.png" alt="TAVENROX Packaging Machinery" width="420" height="96"></a>
 <nav class="menu"><a href="index.html">Home</a>
 <a href="products.html">Products</a>
 <a href="filling-machines.html">Filling Machines</a>
@@ -32,15 +214,16 @@
 <a class="btn btn-quote nav-cta" href="contact.html">Get a Quote</a>
 <button class="burger" aria-label="Menu">☰</button>
 </div></header>
+<main>
 <div class="page-hero"><div class="wrap">
 <div class="crumb"><a href="index.html">Home</a> / Labeling Machines</div>
-<h1>Labeling Machines</h1><p>Precise, wrinkle-free labels at line speed — for round, flat, square and special-shaped containers.</p></div></div><div class="wrap"><img class="page-hero-img" src="assets/img/labeling-machine.jpg" alt="Labeling Machines"></div>
+<h1>Labeling Machines</h1><p>Precise, wrinkle-free labels at line speed — for round, flat, square and special-shaped containers.</p></div></div><div class="wrap"><img class="page-hero-img" src="assets/img/labeling-machine-1024.webp" srcset="assets/img/labeling-machine-640.webp 640w, assets/img/labeling-machine-1024.webp 1024w" sizes="(max-width:1240px) 100vw, 1152px" alt="Labeling Machines" width="1024" height="768" fetchpriority="high" decoding="async"></div>
 <section><div class="wrap">
 <div class="tags"><span class="tag">Round Bottles</span><span class="tag">Flat Bottles</span><span class="tag">Double-Side</span><span class="tag">Print &amp; Apply</span></div>
 <div class="grid grid-3"><article class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l8 8-6 6-8-8V7z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg></div>
-<h3>Round Bottle Labeling Machine</h3><p>Wrap-around labeling for round bottles and jars.</p><ul><li>Accurate label placement</li><li>Wrinkle-free application</li></ul><a class="btn btn-quote btn-sm" href="contact.html?machine=Round%20Bottle%20Labeling%20Machine">Get a Quote</a></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l8 8-6 6-8-8V7z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg></div>
-<h3>Flat Bottle Labeling Machine</h3><p>Front, back or double-side labeling for flat and square bottles.</p><ul><li>Double-side in one pass</li><li>Adjustable for bottle sizes</li></ul><a class="btn btn-quote btn-sm" href="contact.html?machine=Flat%20Bottle%20Labeling%20Machine">Get a Quote</a></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l8 8-6 6-8-8V7z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg></div>
-<h3>Print &amp; Apply Labeling</h3><p>Print variable data and apply in one step for cartons and products.</p><ul><li>Date / batch / barcode printing</li><li>Line integration</li></ul><a class="btn btn-quote btn-sm" href="contact.html?machine=Print%20and%20Apply%20Labeling">Get a Quote</a></article></div>
+<h2 class="card-title">Round Bottle Labeling Machine</h2><p>Wrap-around labeling for round bottles and jars.</p><ul><li>Accurate label placement</li><li>Wrinkle-free application</li></ul><a class="btn btn-quote btn-sm" href="contact.html?machine=Round%20Bottle%20Labeling%20Machine" aria-label="Get a Quote for Round Bottle Labeling Machine">Get a Quote</a></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l8 8-6 6-8-8V7z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg></div>
+<h2 class="card-title">Flat Bottle Labeling Machine</h2><p>Front, back or double-side labeling for flat and square bottles.</p><ul><li>Double-side in one pass</li><li>Adjustable for bottle sizes</li></ul><a class="btn btn-quote btn-sm" href="contact.html?machine=Flat%20Bottle%20Labeling%20Machine" aria-label="Get a Quote for Flat Bottle Labeling Machine">Get a Quote</a></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l8 8-6 6-8-8V7z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg></div>
+<h2 class="card-title">Print &amp; Apply Labeling</h2><p>Print variable data and apply in one step for cartons and products.</p><ul><li>Date / batch / barcode printing</li><li>Line integration</li></ul><a class="btn btn-quote btn-sm" href="contact.html?machine=Print%20and%20Apply%20Labeling" aria-label="Get a Quote for Print &amp; Apply Labeling">Get a Quote</a></article></div>
 </div></section>
 <section class="soft"><div class="wrap">
 <div class="section-head"><div class="eyebrow">Configuration</div>
@@ -59,20 +242,21 @@ We reply with a machine configuration and quotation — no obligation.</p>
 <a class="btn btn-quote" href="contact.html">Get a Quote</a>
 <a class="btn btn-ghost" href="https://wa.me/8615811854803" target="_blank" rel="noopener">Chat on WhatsApp</a>
 </div></div></section>
+</main>
 <footer><div class="wrap">
 <div class="foot-grid">
-<div><a href="index.html" aria-label="Tavenrox home"><img class="logo-img-footer" src="assets/img/logo-white.png" alt="TAVENROX Packaging Machinery"></a>
+<div><a href="index.html" aria-label="Tavenrox home"><img class="logo-img-footer" src="assets/img/logo-white.png" alt="TAVENROX Packaging Machinery" width="420" height="96" loading="lazy" decoding="async"></a>
 <p style="margin-top:16px">Automatic filling machines, capping machines, labeling machines and complete packaging lines — configured around your product, bottle and capacity.</p></div>
-<div><h4>Products</h4><ul>
+<div><p class="foot-title">Products</p><ul>
 <li><a href="filling-machines.html">Filling Machines</a></li>
 <li><a href="capping-machines.html">Capping Machines</a></li>
 <li><a href="labeling-machines.html">Labeling Machines</a></li>
 <li><a href="packaging-lines.html">Packaging Lines</a></li></ul></div>
-<div><h4>Company</h4><ul>
+<div><p class="foot-title">Company</p><ul>
 <li><a href="about.html">About Tavenrox</a></li>
 <li><a href="products.html">All Products</a></li>
 <li><a href="contact.html">Contact &amp; Quote</a></li></ul></div>
-<div><h4>Contact</h4><ul>
+<div><p class="foot-title">Contact</p><ul>
 <li>Email: <a href="mailto:jaxmo@tavenrox.com">jaxmo@tavenrox.com</a></li>
 <li>WhatsApp / Tel: <a href="https://wa.me/8615811854803" target="_blank" rel="noopener">+86 158 1185 4803</a></li>
 <li>Send your material, bottle and target capacity — we reply with a configuration and quotation.</li></ul></div>
@@ -81,5 +265,52 @@ We reply with a machine configuration and quotation — no obligation.</p>
 <span>Filling · Capping · Labeling · Packaging Lines</span></div>
 </div></footer>
 <a class="wa-float" href="https://wa.me/8615811854803?text=Hello%20Tavenrox%2C%20I%20would%20like%20a%20quotation%20for%20packaging%20machinery." target="_blank" rel="noopener">💬 WhatsApp Us</a>
-<script src="assets/js/main.js"></script>
+<script>// Tavenrox site scripts — inquiry goes straight to WhatsApp / email, no backend needed (GitHub Pages).
+var WA_NUMBER = "8615811854803";
+var EMAIL = "jaxmo@tavenrox.com";
+
+document.addEventListener("DOMContentLoaded", function () {
+  var burger = document.querySelector(".burger");
+  var menu = document.querySelector(".menu");
+  if (burger && menu) burger.addEventListener("click", function () { menu.classList.toggle("open"); });
+
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Pre-fill machine field from ?machine= links on product pages
+  var params = new URLSearchParams(window.location.search);
+  var machine = params.get("machine");
+  var machineField = document.getElementById("machine");
+  if (machine && machineField) machineField.value = machine;
+
+  function inquiryText() {
+    function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+    var lines = [
+      "Hello Tavenrox, I would like a quotation.",
+      "Machine: " + (v("machine") || "-"),
+      "Product / material: " + (v("material") || "-"),
+      "Bottle / container: " + (v("bottle") || "-"),
+      "Filling volume: " + (v("volume") || "-"),
+      "Target capacity: " + (v("capacity") || "-"),
+      "Cap type / line needs: " + (v("capline") || "-"),
+      "Destination country: " + (v("country") || "-"),
+      "Name: " + (v("name") || "-"),
+      "Contact: " + (v("contact") || "-"),
+      v("message") ? "Message: " + v("message") : ""
+    ].filter(Boolean);
+    return lines.join("\n");
+  }
+
+  var waBtn = document.getElementById("send-whatsapp");
+  if (waBtn) waBtn.addEventListener("click", function () {
+    window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(inquiryText()), "_blank");
+  });
+  var mailBtn = document.getElementById("send-email");
+  if (mailBtn) mailBtn.addEventListener("click", function () {
+    window.location.href = "mailto:" + EMAIL + "?subject=" +
+      encodeURIComponent("Quotation request — Tavenrox packaging machinery") +
+      "&body=" + encodeURIComponent(inquiryText());
+  });
+});
+</script>
 </body></html>
