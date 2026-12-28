@@ -171,3 +171,12 @@ footer a:hover{color:#fff}
 .btn-quote.wa{background:linear-gradient(135deg,#17a34a,#25d366) !important;animation:none;
  box-shadow:0 10px 28px rgba(37,211,102,.4),inset 0 1px 0 rgba(255,255,255,.4) !important}
 @media(prefers-reduced-motion:reduce){.btn-quote{animation:none}}
+
+/* Accessibility & performance fixes (Lighthouse) */
+.eyebrow{color:#c2410c}.dark .eyebrow,.hero .eyebrow{color:#ffb020}
+.more{color:#c2410c}.tag{color:#9a3412}
+:root{--muted:#46586b}
+.crumb{color:#c3d4e6}
+.hero-card-title{font-size:20px;margin-bottom:18px}
+.foot-title{color:#fff;margin-bottom:18px;font-size:16px;font-weight:700;letter-spacing:.04em}
+.card-title{font-size:20px;line-height:1.3}
