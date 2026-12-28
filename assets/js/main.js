@@ -74,3 +74,33 @@ document.addEventListener("DOMContentLoaded", function () {
   car.addEventListener('mouseleave', restart);
   restart();
 })();
+
+// Full-screen hero carousel: crossfade, arrows, dots, pause on hover
+(function () {
+  var hero = document.querySelector('.hero-full');
+  if (!hero) return;
+  var slides = hero.querySelectorAll('.slide');
+  var dotsBox = hero.querySelector('.dots');
+  var caption = hero.querySelector('.slide-caption');
+  var i = 0, timer = null;
+  slides.forEach(function (s, n) {
+    var d = document.createElement('button');
+    d.className = 'dot' + (n === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Show slide ' + (n + 1));
+    d.addEventListener('click', function () { go(n); restart(); });
+    dotsBox.appendChild(d);
+  });
+  var dots = dotsBox.children;
+  function go(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    for (var k = 0; k < dots.length; k++) dots[k].classList.toggle('active', k === i);
+    if (caption) caption.textContent = slides[i].getAttribute('data-caption') || '';
+  }
+  function restart() { clearInterval(timer); timer = setInterval(function () { go(i + 1); }, 4500); }
+  hero.querySelector('.prev').addEventListener('click', function () { go(i - 1); restart(); });
+  hero.querySelector('.next').addEventListener('click', function () { go(i + 1); restart(); });
+  hero.addEventListener('mouseenter', function () { clearInterval(timer); });
+  hero.addEventListener('mouseleave', restart);
+  go(0); restart();
+})();
