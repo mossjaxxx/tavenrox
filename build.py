@@ -132,43 +132,30 @@ def spec_table(rows):
 
 # ---------------- Home ----------------
 home = f"""
-<div class="hero-premium"><div class="wrap">
-<div>
+<div class="hero-full">
+<div class="slides">
+<figure class="slide active" data-caption="Complete Packaging Lines"><img src="assets/img/packaging-line-1024.webp" srcset="assets/img/packaging-line-640.webp 640w, assets/img/packaging-line-1024.webp 1024w" sizes="(max-width:960px) 100vw, 58vw" alt="Tavenrox automatic filling and capping packaging line" width="1024" height="746" fetchpriority="high" decoding="async"></figure>
+<figure class="slide" data-caption="Automatic Filling Machines"><img src="assets/img/filling-machine-1024.webp" srcset="assets/img/filling-machine-640.webp 640w, assets/img/filling-machine-1024.webp 1024w" sizes="(max-width:960px) 100vw, 58vw" alt="Tavenrox automatic filling machine" width="1024" height="781" loading="lazy" decoding="async"></figure>
+<figure class="slide" data-caption="Automatic Capping Machines"><img src="assets/img/capping-machine-1024.webp" srcset="assets/img/capping-machine-640.webp 640w, assets/img/capping-machine-1024.webp 1024w" sizes="(max-width:960px) 100vw, 58vw" alt="Tavenrox automatic capping machine" width="1024" height="770" loading="lazy" decoding="async"></figure>
+<figure class="slide" data-caption="Automatic Labeling Machines"><img src="assets/img/labeling-machine-1024.webp" srcset="assets/img/labeling-machine-640.webp 640w, assets/img/labeling-machine-1024.webp 1024w" sizes="(max-width:960px) 100vw, 58vw" alt="Tavenrox automatic labeling machine" width="1024" height="762" loading="lazy" decoding="async"></figure>
+</div>
+<div class="wrap"><div class="copy">
 <div class="eyebrow">Premium Packaging Machinery · Factory Direct</div>
 <h1>Stable Filling. Clean Sealing. <em>Zero Production Headaches.</em></h1>
-<p class="sub">For brands that cannot afford downtime: Tavenrox automatic filling, capping and
-complete packaging lines — engineered in our large-scale China factory, configured around your
-product, bottle and capacity.</p>
-<ul class="pain-list">
-<li><span class="tick">✓</span><span><b>Inconsistent filling volume?</b> Precise dosing, bottle after bottle — no giveaway, no underfill complaints.</span></li>
-<li><span class="tick">✓</span><span><b>Slow changeovers eating your shift?</b> Quick size adjustment for new bottles, caps and volumes.</span></li>
-<li><span class="tick">✓</span><span><b>Leaking caps and messy lines?</b> Consistent sealing torque and anti-drip filling keep every bottle shelf-ready.</span></li>
-<li><span class="tick">✓</span><span><b>Rising labor costs?</b> Automate from unscrambling to labeling — one line, minimal operators.</span></li>
-</ul>
+<p class="sub">Inconsistent volume, slow changeovers, leaking caps, rising labor costs —
+Tavenrox automatic filling, capping and complete lines solve them in one engineered system,
+configured around your product, bottle and capacity.</p>
 <div class="hero-actions">
 <a class="btn btn-quote" href="contact.html">Get a Quote</a>
 <a class="btn btn-outline" href="{WA}" target="_blank" rel="noopener">Chat on WhatsApp</a>
 </div>
-<p class="hero-trust">Trusted by producers in <b>80+ countries</b> who have visited our factory</p>
-</div>
-<div class="poster">
-<div class="poster-frame">
-<div class="carousel" aria-label="Tavenrox machinery showcase">
-<div class="carousel-track">
-<figure class="carousel-slide"><img src="assets/img/packaging-line-1024.webp" srcset="assets/img/packaging-line-640.webp 640w, assets/img/packaging-line-1024.webp 1024w" sizes="(max-width:960px) 100vw, 560px" alt="Tavenrox automatic filling and capping packaging line" width="1024" height="746" fetchpriority="high" decoding="async"></figure>
-<figure class="carousel-slide"><img src="assets/img/filling-machine-1024.webp" srcset="assets/img/filling-machine-640.webp 640w, assets/img/filling-machine-1024.webp 1024w" sizes="(max-width:960px) 100vw, 560px" alt="Tavenrox automatic filling machine" width="1024" height="781" loading="lazy" decoding="async"></figure>
-<figure class="carousel-slide"><img src="assets/img/capping-machine-1024.webp" srcset="assets/img/capping-machine-640.webp 640w, assets/img/capping-machine-1024.webp 1024w" sizes="(max-width:960px) 100vw, 560px" alt="Tavenrox automatic capping machine" width="1024" height="770" loading="lazy" decoding="async"></figure>
-<figure class="carousel-slide"><img src="assets/img/labeling-machine-1024.webp" srcset="assets/img/labeling-machine-640.webp 640w, assets/img/labeling-machine-1024.webp 1024w" sizes="(max-width:960px) 100vw, 560px" alt="Tavenrox automatic labeling machine" width="1024" height="762" loading="lazy" decoding="async"></figure>
-</div>
-<button class="carousel-btn carousel-prev" aria-label="Previous image">‹</button>
-<button class="carousel-btn carousel-next" aria-label="Next image">›</button>
-<div class="carousel-dots"></div>
-</div>
-</div>
-<div class="poster-badge badge-a"><b>80+ Countries</b><span>Customers visited our factory</span></div>
-<div class="poster-badge badge-b"><b>100% Tested</b><span>Before shipment</span></div>
-</div>
+<p class="hero-trust">Trusted by producers in <b>80+ countries</b> who have visited our factory · <b>100% tested</b> before shipment</p>
 </div></div>
+<button class="arrow prev" aria-label="Previous slide">‹</button>
+<button class="arrow next" aria-label="Next slide">›</button>
+<div class="dots"></div>
+<div class="slide-caption">Complete Packaging Lines</div>
+</div>
 
 
 <div class="stats"><div class="wrap"><div class="grid grid-4">

@@ -246,6 +246,43 @@ footer a:hover{color:#fff}
 .carousel-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;gap:8px;justify-content:center;z-index:2}
 .carousel-dot{width:9px;height:9px;border-radius:50%;border:0;background:rgba(11,42,74,.28);cursor:pointer;padding:0}
 .carousel-dot.active{background:#ff6a00;transform:scale(1.25)}
+
+/* Full-screen hero carousel */
+.hero-full{position:relative;min-height:min(88vh,820px);display:flex;align-items:center;overflow:hidden;
+ background:linear-gradient(100deg,#eaf2f9 0%,#f7fbff 55%,#ffffff 100%)}
+.hero-full .slides{position:absolute;inset:0}
+.hero-full .slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1s ease;pointer-events:none}
+.hero-full .slide.active{opacity:1}
+.hero-full .slide img{position:absolute;right:2%;top:50%;transform:translateY(-50%);
+ width:min(58%,980px);height:auto;max-height:92%;object-fit:contain}
+.hero-full::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,rgba(244,249,253,.97) 0%,rgba(244,249,253,.88) 34%,rgba(244,249,253,.25) 58%,transparent 75%)}
+.hero-full .wrap{position:relative;z-index:3;width:100%;padding:90px 24px}
+.hero-full .copy{max-width:620px}
+.hero-full h1{color:var(--navy);font-size:clamp(40px,5.2vw,68px);font-weight:850}
+.hero-full h1 em{font-style:normal;color:#0b6fd6}
+.hero-full .sub{font-size:18px;color:#3d5069;margin:24px 0 34px;max-width:540px}
+.hero-full .hero-trust{margin-top:28px}
+.hero-full .dots{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:26px;display:flex;gap:10px}
+.hero-full .dot{width:34px;height:5px;border-radius:99px;border:0;background:rgba(11,42,74,.22);cursor:pointer;padding:0;transition:.3s}
+.hero-full .dot.active{background:#ff6a00;width:48px}
+.hero-full .arrow{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;
+ border:1px solid #dfe9f2;background:rgba(255,255,255,.92);color:var(--navy);font-size:24px;font-weight:900;cursor:pointer;
+ box-shadow:0 10px 26px rgba(11,42,74,.16)}
+.hero-full .arrow:hover{background:#fff}
+.hero-full .prev{left:22px}.hero-full .next{right:22px}
+.slide-caption{position:absolute;z-index:4;right:34px;bottom:26px;color:#5b6b7c;font-weight:800;
+ letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+@media(max-width:960px){
+ .hero-full{min-height:0;display:block}
+ .hero-full .slide img{position:relative;right:auto;top:auto;transform:none;width:100%;max-height:none;margin-top:8px}
+ .hero-full .slides{position:relative;height:auto;aspect-ratio:4/3.1}
+ .hero-full .slide{display:flex;align-items:center}
+ .hero-full::after{display:none}
+ .hero-full .wrap{padding:52px 24px 76px}
+ .hero-full .arrow{display:none}
+ .slide-caption{display:none}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TAVENROX","email":"jaxmo@tavenrox.com","telephone":"+86 158 1185 4803","description":"Automatic filling machines, capping machines, labeling machines and complete packaging lines."}</script>
 </head>
@@ -269,43 +306,30 @@ footer a:hover{color:#fff}
 </div></header>
 <main>
 
-<div class="hero-premium"><div class="wrap">
-<div>
+<div class="hero-full">
+<div class="slides">
+<figure class="slide active" data-caption="Complete Packaging Lines"><img src="assets/img/packaging-line-1024.webp" srcset="assets/img/packaging-line-640.webp 640w, assets/img/packaging-line-1024.webp 1024w" sizes="(max-width:960px) 100vw, 58vw" alt="Tavenrox automatic filling and capping packaging line" width="1024" height="746" fetchpriority="high" decoding="async"></figure>
+<figure class="slide" data-caption="Automatic Filling Machines"><img src="assets/img/filling-machine-1024.webp" srcset="assets/img/filling-machine-640.webp 640w, assets/img/filling-machine-1024.webp 1024w" sizes="(max-width:960px) 100vw, 58vw" alt="Tavenrox automatic filling machine" width="1024" height="781" loading="lazy" decoding="async"></figure>
+<figure class="slide" data-caption="Automatic Capping Machines"><img src="assets/img/capping-machine-1024.webp" srcset="assets/img/capping-machine-640.webp 640w, assets/img/capping-machine-1024.webp 1024w" sizes="(max-width:960px) 100vw, 58vw" alt="Tavenrox automatic capping machine" width="1024" height="770" loading="lazy" decoding="async"></figure>
+<figure class="slide" data-caption="Automatic Labeling Machines"><img src="assets/img/labeling-machine-1024.webp" srcset="assets/img/labeling-machine-640.webp 640w, assets/img/labeling-machine-1024.webp 1024w" sizes="(max-width:960px) 100vw, 58vw" alt="Tavenrox automatic labeling machine" width="1024" height="762" loading="lazy" decoding="async"></figure>
+</div>
+<div class="wrap"><div class="copy">
 <div class="eyebrow">Premium Packaging Machinery · Factory Direct</div>
 <h1>Stable Filling. Clean Sealing. <em>Zero Production Headaches.</em></h1>
-<p class="sub">For brands that cannot afford downtime: Tavenrox automatic filling, capping and
-complete packaging lines — engineered in our large-scale China factory, configured around your
-product, bottle and capacity.</p>
-<ul class="pain-list">
-<li><span class="tick">✓</span><span><b>Inconsistent filling volume?</b> Precise dosing, bottle after bottle — no giveaway, no underfill complaints.</span></li>
-<li><span class="tick">✓</span><span><b>Slow changeovers eating your shift?</b> Quick size adjustment for new bottles, caps and volumes.</span></li>
-<li><span class="tick">✓</span><span><b>Leaking caps and messy lines?</b> Consistent sealing torque and anti-drip filling keep every bottle shelf-ready.</span></li>
-<li><span class="tick">✓</span><span><b>Rising labor costs?</b> Automate from unscrambling to labeling — one line, minimal operators.</span></li>
-</ul>
+<p class="sub">Inconsistent volume, slow changeovers, leaking caps, rising labor costs —
+Tavenrox automatic filling, capping and complete lines solve them in one engineered system,
+configured around your product, bottle and capacity.</p>
 <div class="hero-actions">
 <a class="btn btn-quote" href="contact.html">Get a Quote</a>
 <a class="btn btn-outline" href="https://wa.me/8615811854803" target="_blank" rel="noopener">Chat on WhatsApp</a>
 </div>
-<p class="hero-trust">Trusted by producers in <b>80+ countries</b> who have visited our factory</p>
-</div>
-<div class="poster">
-<div class="poster-frame">
-<div class="carousel" aria-label="Tavenrox machinery showcase">
-<div class="carousel-track">
-<figure class="carousel-slide"><img src="assets/img/packaging-line-1024.webp" srcset="assets/img/packaging-line-640.webp 640w, assets/img/packaging-line-1024.webp 1024w" sizes="(max-width:960px) 100vw, 560px" alt="Tavenrox automatic filling and capping packaging line" width="1024" height="746" fetchpriority="high" decoding="async"></figure>
-<figure class="carousel-slide"><img src="assets/img/filling-machine-1024.webp" srcset="assets/img/filling-machine-640.webp 640w, assets/img/filling-machine-1024.webp 1024w" sizes="(max-width:960px) 100vw, 560px" alt="Tavenrox automatic filling machine" width="1024" height="781" loading="lazy" decoding="async"></figure>
-<figure class="carousel-slide"><img src="assets/img/capping-machine-1024.webp" srcset="assets/img/capping-machine-640.webp 640w, assets/img/capping-machine-1024.webp 1024w" sizes="(max-width:960px) 100vw, 560px" alt="Tavenrox automatic capping machine" width="1024" height="770" loading="lazy" decoding="async"></figure>
-<figure class="carousel-slide"><img src="assets/img/labeling-machine-1024.webp" srcset="assets/img/labeling-machine-640.webp 640w, assets/img/labeling-machine-1024.webp 1024w" sizes="(max-width:960px) 100vw, 560px" alt="Tavenrox automatic labeling machine" width="1024" height="762" loading="lazy" decoding="async"></figure>
-</div>
-<button class="carousel-btn carousel-prev" aria-label="Previous image">‹</button>
-<button class="carousel-btn carousel-next" aria-label="Next image">›</button>
-<div class="carousel-dots"></div>
-</div>
-</div>
-<div class="poster-badge badge-a"><b>80+ Countries</b><span>Customers visited our factory</span></div>
-<div class="poster-badge badge-b"><b>100% Tested</b><span>Before shipment</span></div>
-</div>
+<p class="hero-trust">Trusted by producers in <b>80+ countries</b> who have visited our factory · <b>100% tested</b> before shipment</p>
 </div></div>
+<button class="arrow prev" aria-label="Previous slide">‹</button>
+<button class="arrow next" aria-label="Next slide">›</button>
+<div class="dots"></div>
+<div class="slide-caption">Complete Packaging Lines</div>
+</div>
 
 
 <div class="stats"><div class="wrap"><div class="grid grid-4">
@@ -508,6 +532,36 @@ document.addEventListener("DOMContentLoaded", function () {
   car.addEventListener('mouseenter', function () { clearInterval(timer); });
   car.addEventListener('mouseleave', restart);
   restart();
+})();
+
+// Full-screen hero carousel: crossfade, arrows, dots, pause on hover
+(function () {
+  var hero = document.querySelector('.hero-full');
+  if (!hero) return;
+  var slides = hero.querySelectorAll('.slide');
+  var dotsBox = hero.querySelector('.dots');
+  var caption = hero.querySelector('.slide-caption');
+  var i = 0, timer = null;
+  slides.forEach(function (s, n) {
+    var d = document.createElement('button');
+    d.className = 'dot' + (n === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Show slide ' + (n + 1));
+    d.addEventListener('click', function () { go(n); restart(); });
+    dotsBox.appendChild(d);
+  });
+  var dots = dotsBox.children;
+  function go(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    for (var k = 0; k < dots.length; k++) dots[k].classList.toggle('active', k === i);
+    if (caption) caption.textContent = slides[i].getAttribute('data-caption') || '';
+  }
+  function restart() { clearInterval(timer); timer = setInterval(function () { go(i + 1); }, 4500); }
+  hero.querySelector('.prev').addEventListener('click', function () { go(i - 1); restart(); });
+  hero.querySelector('.next').addEventListener('click', function () { go(i + 1); restart(); });
+  hero.addEventListener('mouseenter', function () { clearInterval(timer); });
+  hero.addEventListener('mouseleave', restart);
+  go(0); restart();
 })();
 </script>
 </body></html>
