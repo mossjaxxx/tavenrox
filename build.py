@@ -85,9 +85,13 @@ def page(active, title, desc, body):
 
 def card(icon, title, text, items, href, cta="View machines →", img=None):
     lis = "".join(f"<li>{i}</li>" for i in items)
+    if cta.lower().startswith("get a quote"):
+        cta_html = f'<a class="btn btn-quote btn-sm" href="{href}">Get a Quote</a>'
+    else:
+        cta_html = f'<a class="more" href="{href}">{cta}</a>'
     img_html = f'<img class="card-img" src="assets/img/{img}" alt="{title}" loading="lazy">' if img else f'<div class="icon">{ICONS[icon]}</div>'
     return f"""<article class="card">{img_html}
-<h3>{title}</h3><p>{text}</p><ul>{lis}</ul><a class="more" href="{href}">{cta}</a></article>"""
+<h3>{title}</h3><p>{text}</p><ul>{lis}</ul>{cta_html}</article>"""
 
 def page_hero(crumb, title, text):
     return f"""<div class="page-hero"><div class="wrap">
@@ -100,7 +104,7 @@ def cta_band(title="Tell us your product. We configure the machine."):
 <p class="lead" style="margin:18px auto 34px">Send your material, bottle type, filling volume and target capacity.
 We reply with a machine configuration and quotation — no obligation.</p>
 <div class="hero-actions" style="justify-content:center">
-<a class="btn btn-accent" href="contact.html">Request a Quotation</a>
+<a class="btn btn-quote" href="contact.html">Get a Quote</a>
 <a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">Chat on WhatsApp</a>
 </div></div></section>"""
 
@@ -118,7 +122,7 @@ home = f"""
 turnkey packaging lines for food &amp; beverage, daily chemicals, pharmaceuticals and chemical products.</p>
 <div class="hero-actions">
 <a class="btn btn-accent" href="products.html">Explore Machines</a>
-<a class="btn btn-ghost" href="contact.html">Get a Quotation</a>
+<a class="btn btn-quote" href="contact.html">Get a Quote</a>
 </div>
 <div class="hero-points">
 <span><b>Liquid · Paste · Powder · Granule</b>All material types</span>
@@ -263,7 +267,7 @@ def category(fname, crumb, title, desc, intro, cards, specs, tags, img=None):
 <p>Final specifications are confirmed against your material, container and target output before quotation.</p></div>
 {spec_table(specs)}
 <div style="margin-top:34px;display:flex;gap:16px;flex-wrap:wrap">
-<a class="btn btn-accent" href="contact.html?machine={title.replace(' ', '%20')}">Request a Quotation</a>
+<a class="btn btn-quote" href="contact.html?machine={title.replace(' ', '%20')}">Get a Quote</a>
 <a class="btn btn-outline" href="{WA}?text=Hello%20Tavenrox%2C%20I%20am%20interested%20in%20{title.replace(' ', '%20')}." target="_blank" rel="noopener">Ask on WhatsApp</a>
 </div></div></section>
 {cta_band()}"""
@@ -417,8 +421,8 @@ bottle/container, filling volume and target bottles per hour.</p>
 <textarea id="message" rows="4" placeholder="Anything else about your product or production"></textarea></div>
 </div>
 <div class="form-actions">
-<button class="btn btn-accent" id="send-whatsapp" type="button">Send via WhatsApp</button>
-<button class="btn btn-dark" id="send-email" type="button">Send via Email</button>
+<button class="btn btn-quote wa" id="send-whatsapp" type="button">Send via WhatsApp</button>
+<button class="btn btn-quote" id="send-email" type="button">Send via Email</button>
 </div>
 <p class="note">Submitting opens WhatsApp or your email app with the details filled in — nothing is stored on this website.</p>
 </form>
