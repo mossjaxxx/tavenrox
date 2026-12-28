@@ -1,0 +1,14 @@
+# TAVENROX Packaging Machinery
+
+Automatic filling machines, capping machines, labeling machines and complete packaging lines, configured per project.
+Contact: jaxmo@tavenrox.com / WhatsApp +86 158 1185 4803
+
+## Pages
+- index.html
+- products.html
+- filling-machines.html
+- capping-machines.html
+- labeling-machines.html
+- packaging-lines.html
+- about.html
+- contact.html
