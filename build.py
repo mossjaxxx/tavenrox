@@ -153,10 +153,17 @@ product, bottle and capacity.</p>
 </div>
 <div class="poster">
 <div class="poster-frame">
-<img src="assets/img/packaging-line-1024.webp"
-srcset="assets/img/packaging-line-640.webp 640w, assets/img/packaging-line-1024.webp 1024w"
-sizes="(max-width:960px) 100vw, 560px" alt="Tavenrox automatic filling and capping packaging line"
-width="1024" height="746" fetchpriority="high" decoding="async">
+<div class="carousel" aria-label="Tavenrox machinery showcase">
+<div class="carousel-track">
+<figure class="carousel-slide"><img src="assets/img/packaging-line-1024.webp" srcset="assets/img/packaging-line-640.webp 640w, assets/img/packaging-line-1024.webp 1024w" sizes="(max-width:960px) 100vw, 560px" alt="Tavenrox automatic filling and capping packaging line" width="1024" height="746" fetchpriority="high" decoding="async"></figure>
+<figure class="carousel-slide"><img src="assets/img/filling-machine-1024.webp" srcset="assets/img/filling-machine-640.webp 640w, assets/img/filling-machine-1024.webp 1024w" sizes="(max-width:960px) 100vw, 560px" alt="Tavenrox automatic filling machine" width="1024" height="781" loading="lazy" decoding="async"></figure>
+<figure class="carousel-slide"><img src="assets/img/capping-machine-1024.webp" srcset="assets/img/capping-machine-640.webp 640w, assets/img/capping-machine-1024.webp 1024w" sizes="(max-width:960px) 100vw, 560px" alt="Tavenrox automatic capping machine" width="1024" height="770" loading="lazy" decoding="async"></figure>
+<figure class="carousel-slide"><img src="assets/img/labeling-machine-1024.webp" srcset="assets/img/labeling-machine-640.webp 640w, assets/img/labeling-machine-1024.webp 1024w" sizes="(max-width:960px) 100vw, 560px" alt="Tavenrox automatic labeling machine" width="1024" height="762" loading="lazy" decoding="async"></figure>
+</div>
+<button class="carousel-btn carousel-prev" aria-label="Previous image">‹</button>
+<button class="carousel-btn carousel-next" aria-label="Next image">›</button>
+<div class="carousel-dots"></div>
+</div>
 </div>
 <div class="poster-badge badge-a"><b>80+ Countries</b><span>Customers visited our factory</span></div>
 <div class="poster-badge badge-b"><b>100% Tested</b><span>Before shipment</span></div>
