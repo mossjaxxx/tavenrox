@@ -151,3 +151,10 @@ footer a:hover{color:#fff}
 .case-card{border-top:5px solid var(--accent)}
 .case-card .where{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
 @media(max-width:960px){.factory{grid-template-columns:1fr}.logo-img{height:38px}}
+
+/* Unified quote CTA across all pages */
+.btn-sm{padding:10px 20px;font-size:14px;border-radius:9px}
+.dark .btn-quote,.hero .btn-quote{background:#fff;color:var(--navy);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.dark .btn-quote:hover,.hero .btn-quote:hover{background:#eef4fb}
+.btn-quote.wa{background:#1faa55;color:#fff}
+.btn-quote.wa:hover{background:#178a45}
