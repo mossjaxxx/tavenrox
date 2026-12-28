@@ -1,0 +1,47 @@
+// Tavenrox site scripts — inquiry goes straight to WhatsApp / email, no backend needed (GitHub Pages).
+var WA_NUMBER = "8615811854803";
+var EMAIL = "jaxmo@tavenrox.com";
+
+document.addEventListener("DOMContentLoaded", function () {
+  var burger = document.querySelector(".burger");
+  var menu = document.querySelector(".menu");
+  if (burger && menu) burger.addEventListener("click", function () { menu.classList.toggle("open"); });
+
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Pre-fill machine field from ?machine= links on product pages
+  var params = new URLSearchParams(window.location.search);
+  var machine = params.get("machine");
+  var machineField = document.getElementById("machine");
+  if (machine && machineField) machineField.value = machine;
+
+  function inquiryText() {
+    function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+    var lines = [
+      "Hello Tavenrox, I would like a quotation.",
+      "Machine: " + (v("machine") || "-"),
+      "Product / material: " + (v("material") || "-"),
+      "Bottle / container: " + (v("bottle") || "-"),
+      "Filling volume: " + (v("volume") || "-"),
+      "Target capacity: " + (v("capacity") || "-"),
+      "Cap type / line needs: " + (v("capline") || "-"),
+      "Destination country: " + (v("country") || "-"),
+      "Name: " + (v("name") || "-"),
+      "Contact: " + (v("contact") || "-"),
+      v("message") ? "Message: " + v("message") : ""
+    ].filter(Boolean);
+    return lines.join("\n");
+  }
+
+  var waBtn = document.getElementById("send-whatsapp");
+  if (waBtn) waBtn.addEventListener("click", function () {
+    window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(inquiryText()), "_blank");
+  });
+  var mailBtn = document.getElementById("send-email");
+  if (mailBtn) mailBtn.addEventListener("click", function () {
+    window.location.href = "mailto:" + EMAIL + "?subject=" +
+      encodeURIComponent("Quotation request — Tavenrox packaging machinery") +
+      "&body=" + encodeURIComponent(inquiryText());
+  });
+});
