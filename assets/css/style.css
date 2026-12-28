@@ -187,3 +187,31 @@ footer a:hover{color:#fff}
 .card-img{aspect-ratio:4/3;padding:6px}
 .page-hero-img{max-height:none;height:auto}
 .factory img{aspect-ratio:auto;height:auto}
+
+/* Premium minimalist hero banner (mid-to-high-end positioning) */
+.hero-premium{background:linear-gradient(180deg,#fbfdff 0%,#eef4fa 100%);padding:84px 0 76px;overflow:hidden;position:relative}
+.hero-premium::before{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border-radius:50%;
+ background:radial-gradient(circle,rgba(11,111,214,.14),transparent 65%)}
+.hero-premium .wrap{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
+.hero-premium h1{color:var(--navy);font-size:clamp(36px,4.6vw,58px);font-weight:850}
+.hero-premium h1 em{font-style:normal;color:#0b6fd6}
+.hero-premium .sub{font-size:18px;color:#46586b;margin:22px 0 28px;max-width:560px}
+.pain-list{list-style:none;display:grid;gap:12px;margin:0 0 36px}
+.pain-list li{display:flex;gap:12px;align-items:flex-start;color:#33465c;font-size:16px}
+.pain-list li b{color:var(--navy)}
+.pain-list .tick{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#0b2a4a;color:#fff;
+ display:grid;place-items:center;font-size:13px;font-weight:900;margin-top:2px}
+.hero-trust{margin-top:30px;color:#5b6b7c;font-size:14px;font-weight:600}
+.hero-trust b{color:var(--navy)}
+.poster{position:relative}
+.poster-frame{background:#fff;border:1px solid #dfe9f2;border-radius:24px;padding:22px;
+ box-shadow:0 34px 80px rgba(11,42,74,.16)}
+.poster-frame img{width:100%;height:auto;border-radius:14px}
+.poster-badge{position:absolute;background:#fff;border:1px solid #e3ecf4;border-radius:14px;
+ box-shadow:0 18px 40px rgba(11,42,74,.16);padding:14px 18px}
+.poster-badge b{display:block;color:var(--navy);font-size:20px;line-height:1.1}
+.poster-badge span{color:#5b6b7c;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.badge-a{left:-26px;bottom:44px}.badge-b{right:-18px;top:34px}
+.badge-b b{color:#ff6a00}
+@media(max-width:960px){.hero-premium .wrap{grid-template-columns:1fr;gap:44px}
+ .badge-a{left:10px}.badge-b{right:10px}.hero-premium{padding:60px 0}}
