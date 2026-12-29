@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tavenrox | Contact & Request a Line Proposal</title>
-<meta name="description" content="Contact Tavenrox packaging machinery: email jaxmo@tavenrox.com, WhatsApp +86 158 1185 4803. Two-step RFQ form — send material, bottle and target output for a line proposal and quotation.">
+<title>Request a Packaging Machine Quote | TAVENROX</title>
+<meta name="description" content="Contact Tavenrox packaging machinery: email jaxmo@tavenrox.com, WhatsApp +86 158 1185 4803. Submit the two-step RFQ form with your material, bottle and target output for a line proposal and quotation.">
 
-<meta property="og:title" content="Tavenrox | Contact & Request a Line Proposal">
+<meta property="og:title" content="Request a Packaging Machine Quote | TAVENROX">
 <meta property="og:site_name" content="Tavenrox">
-<meta property="og:description" content="Contact Tavenrox packaging machinery: email jaxmo@tavenrox.com, WhatsApp +86 158 1185 4803. Two-step RFQ form — send material, bottle and target output for a line proposal and quotation.">
+<meta property="og:description" content="Contact Tavenrox packaging machinery: email jaxmo@tavenrox.com, WhatsApp +86 158 1185 4803. Submit the two-step RFQ form with your material, bottle and target output for a line proposal and quotation.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tavenrox.com/contact.html">
 <meta property="og:url" content="https://tavenrox.com/contact.html">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
-<style>:root{
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}</script><style>:root{
   --navy:#081426; --navy2:#0d2138; --steel:#12304f; --accent:#f97316; --accent2:#ffb020;
   --ink:#14202e; --muted:#5b6b7c; --line:#e3e9f0; --bg:#ffffff; --soft:#f4f7fa; --radius:14px;
   --shadow:0 18px 45px rgba(8,20,38,.14); --max:1200px;
@@ -333,8 +333,14 @@ footer a:hover{color:#fff}
  .line-step{flex-basis:100%}
  .micro div{grid-template-columns:1fr;gap:2px}
 }
+
+/* Phase 1 (2026-12-29): homepage hero manufacturer copy + RFQ notice */
+.hero-full .sub strong{display:block;color:var(--navy);font-size:19px;margin-bottom:10px}
+.hero-full .sub span{display:block;margin-top:10px}
+#rfq-notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:12px 14px;font-size:14px}
+.field.invalid textarea{border-color:#b91c1c}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TAVENROX","email":"jaxmo@tavenrox.com","telephone":"+86 158 1185 4803","description":"Automatic filling machines, capping machines, labeling machines and complete packaging lines."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "TAVENROX", "url": "https://tavenrox.com/", "email": "jaxmo@tavenrox.com", "telephone": "+86 158 1185 4803", "address": "No. 1 Dongsheng Road, Chadong Village, Shiji Town, Panyu District, Guangzhou City, Guangdong Province, China", "description": "Automatic filling machines, capping machines, labeling machines and complete packaging lines."}</script>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
@@ -354,7 +360,7 @@ footer a:hover{color:#fff}
 <main>
 <div class="page-hero"><div class="wrap">
 <div class="crumb"><a href="index.html">Home</a> / Contact</div>
-<h1>Request a Line Proposal & Quote</h1><p>Two quick steps: who you are and what you need first, production details second (optional). We reply with a configuration and quotation.</p></div></div>
+<h1>Request a Line Proposal & Quote</h1><p>Two quick steps: who you are and what you need first, production details second. We reply with a configuration and quotation.</p></div></div>
 <section id="rfq"><div class="wrap"><div class="grid grid-2" style="align-items:start">
 <div>
 <div class="eyebrow">Contact</div>
@@ -369,59 +375,72 @@ bottle/container, filling volume and target output.</p>
 <article class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div>
 <h2 class="card-title">Factory Address</h2><p>No. 1 Dongsheng Road, Chadong Village, Shiji Town, Panyu District, Guangzhou City, Guangdong Province, China<br>Working hours: Mon–Sat 9:00–18:00 (UTC+8, Beijing time)<br>Factory visits and live video inspection welcome — book via the form.</p><ul></ul><a class="more" href="factory-qc.html" aria-label="Factory &amp; QC → Factory Address">Factory &amp; QC →</a></article>
 </div></div>
-<form class="form" id="rfq-form" onsubmit="return false" novalidate>
+<form class="form" id="rfq-form" method="post" action="" novalidate>
 <h3 style="margin-bottom:18px">Quotation Request</h3>
-<div class="step-indicator"><span id="step-ind-1" class="on">Step 1 · Your details</span><span id="step-ind-2">Step 2 · Production details (optional)</span></div>
+<div class="step-indicator"><span id="step-ind-1" class="on">Step 1 · Your details</span><span id="step-ind-2">Step 2 · Production details</span></div>
 <div class="hp" aria-hidden="true"><label>Company website<input id="company-website" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" id="rfq-source-page" name="source_page" value="">
+<input type="hidden" id="rfq-utm" name="utm" value="">
 <div class="form-step active" id="rfq-step-1">
 <div class="form-grid">
-<div class="field full"><label for="name">Name / Company *</label>
-<input id="name" autocomplete="name" placeholder="e.g. John Smith, ABC Beverages">
-<span class="err">Please tell us your name or company.</span></div>
-<div class="field"><label for="work-email">Work Email</label>
-<input id="work-email" type="email" autocomplete="email" placeholder="you@company.com">
-<span class="err">Enter a valid work email, or your WhatsApp number.</span></div>
+<div class="field"><label for="name">Name *</label>
+<input id="name" name="name" autocomplete="name" required placeholder="e.g. John Smith">
+<span class="err">Please tell us your name.</span></div>
+<div class="field"><label for="company">Company Name *</label>
+<input id="company" name="company" autocomplete="organization" required placeholder="e.g. ABC Beverages">
+<span class="err">Please tell us your company name.</span></div>
+<div class="field"><label for="work-email">Work Email *</label>
+<input id="work-email" name="work_email" type="email" autocomplete="email" required placeholder="you@company.com">
+<span class="err">Please enter a valid work email.</span></div>
 <div class="field"><label for="whatsapp">WhatsApp</label>
-<input id="whatsapp" type="tel" autocomplete="tel" placeholder="+1 555 000 1234">
-<span class="err">Enter your WhatsApp number, or a valid work email.</span></div>
-<div class="field full"><label for="category">Product Category *</label>
-<select id="category">
+<input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 555 000 1234">
+<span class="err">Please check your WhatsApp number.</span></div>
+<div class="field"><label for="country">Country *</label>
+<input id="country" name="country" autocomplete="country-name" required placeholder="e.g. United States">
+<span class="err">Please tell us your country.</span></div>
+<div class="field"><label for="category">Product Category *</label>
+<select id="category" name="product_category" required>
 <option value="">Select a category…</option>
 <option>Filling machine</option><option>Capping machine</option>
 <option>Labeling machine</option><option>Complete packaging line</option>
 <option>Line accessories</option><option>Other / not sure yet</option>
 </select><span class="err">Please select a product category.</span></div>
 <div class="field full"><label for="machine">Machine / Line of Interest</label>
-<input id="machine" placeholder="e.g. Automatic liquid filling machine"></div>
+<input id="machine" name="machine_of_interest" placeholder="e.g. Automatic liquid filling machine"></div>
 </div>
 <div class="form-actions">
 <button class="btn btn-quote" id="rfq-next" type="button">Continue — Production Details</button>
 </div>
-<p class="note">In a hurry? Continue and send straight away — step 2 is optional.</p>
+<p class="note">Step 2 asks about your product — only Product / Liquid Type is required there.</p>
 </div>
 <div class="form-step" id="rfq-step-2">
 <div class="form-grid">
-<div class="field"><label for="material">Product / Liquid Type</label>
-<input id="material" placeholder="e.g. Shampoo, edible oil, sauce (water-like / paste / corrosive)"></div>
+<div class="field"><label for="material">Product / Liquid Type *</label>
+<input id="material" name="product_liquid_type" required placeholder="e.g. Shampoo, edible oil, sauce (water-like / paste / corrosive)">
+<span class="err">Please tell us what product you will fill.</span></div>
+<div class="field"><label for="filling-volume">Filling Volume</label>
+<input id="filling-volume" name="filling_volume" placeholder="e.g. 500 ml per bottle"></div>
 <div class="field"><label for="capacity">Target Output</label>
-<input id="capacity" placeholder="e.g. 2000 bottles/hour"></div>
+<input id="capacity" name="target_output" placeholder="e.g. your target bottles per hour"></div>
 <div class="field"><label for="bottle">Bottle Material / Size</label>
-<input id="bottle" placeholder="e.g. 500ml PET round bottle"></div>
+<input id="bottle" name="bottle_material_size" placeholder="e.g. 500ml PET round bottle"></div>
 <div class="field"><label for="capline">Cap Type</label>
-<input id="capline" placeholder="e.g. Pump head, screw cap, trigger sprayer"></div>
-<div class="field"><label for="country">Country / Voltage</label>
-<input id="country" placeholder="e.g. United States, 220V 60Hz"></div>
-<div class="field"><label for="timeline">Expected Timeline</label>
-<input id="timeline" placeholder="e.g. New plant, production in 6 months"></div>
-<div class="field full"><label for="message">Message</label>
-<textarea id="message" rows="4" placeholder="Anything else about your product or production"></textarea></div>
+<input id="capline" name="cap_type" placeholder="e.g. Pump head, screw cap, trigger sprayer"></div>
+<div class="field"><label for="timeline">Expected Purchase Time</label>
+<input id="timeline" name="expected_purchase_time" placeholder="e.g. New plant, production in 6 months"></div>
+<div class="field full"><label for="message">Additional Requirements</label>
+<textarea id="message" name="additional_requirements" rows="4" placeholder="Anything else about your product or production — including your voltage / frequency"></textarea></div>
 </div>
 <div class="form-actions">
-<button class="btn btn-quote wa" id="send-whatsapp" type="button">Send via WhatsApp</button>
-<button class="btn btn-quote" id="send-email" type="button">Send via Email</button>
+<button class="btn btn-quote" id="submit-request" type="submit">Submit Request</button>
+<button class="btn btn-outline" id="send-whatsapp" type="button">Send via WhatsApp</button>
+<button class="btn btn-outline" id="send-email" type="button">Send via Email</button>
 <button class="btn-link" id="rfq-back" type="button">← Back</button>
 </div>
-<p class="note">Submitting opens WhatsApp or your email app with the details filled in — nothing is stored on this website.</p>
+<p class="note" id="rfq-notice" hidden>Online submission is being configured — please send your
+request via WhatsApp or email meanwhile, and we will reply the same way.</p>
+<p class="note">Your details are used only to prepare your quotation. See our
+<a class="more" href="privacy.html">Privacy Policy</a>.</p>
 </div>
 </form>
 </div></div></section>
@@ -452,7 +471,8 @@ bottle/container, filling volume and target output.</p>
 <span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Use</a></span></div>
 </div></footer>
 <a class="wa-float" href="https://wa.me/8615811854803?text=Hello%20Tavenrox%2C%20I%20would%20like%20a%20quotation%20for%20packaging%20machinery." target="_blank" rel="noopener">💬 WhatsApp Us</a>
-<script>// Tavenrox site scripts — inquiry goes straight to WhatsApp / email, no backend needed (GitHub Pages).
+<script>// Tavenrox site scripts — RFQ form posts to Zoho Forms when configured (see build.py);
+// WhatsApp / email remain as secondary routes. GA4 events via dataLayer/gtag helper.
 var WA_NUMBER = "8615811854803";
 var EMAIL = "jaxmo@tavenrox.com";
 
@@ -472,6 +492,31 @@ document.addEventListener("DOMContentLoaded", function () {
   if (year) year.textContent = new Date().getFullYear();
 
   var params = new URLSearchParams(window.location.search);
+
+  // GA4 events (dataLayer helper is defined in <head>; gtag loader only when GA4_ID is set)
+  function track(name, eventParams) {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag === "function") window.gtag("event", name, eventParams || {});
+    else window.dataLayer.push(Object.assign({ event: name }, eventParams || {}));
+  }
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (a) {
+    a.addEventListener("click", function () { track("whatsapp_click", { link_url: a.href }); });
+  });
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener("click", function () { track("email_click", { link_url: a.href }); });
+  });
+  // generate_lead: only after Zoho redirects back to thank-you.html?lead=zoho.
+  // Never fired on a button click. Fires once, then the param is cleaned from the URL.
+  if (/thank-you\.html$/.test(window.location.pathname) && params.get("lead") === "zoho") {
+    track("generate_lead", { method: "zoho_forms" });
+    params.delete("lead");
+    var qs = params.toString();
+    try {
+      window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+    } catch (e) {}
+    var leadPara = document.querySelector(".lead");
+    if (leadPara) leadPara.textContent = "Your request has been received. We will reply with a configuration and quotation during working hours.";
+  }
   function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
   function setVal(id, val) { var el = document.getElementById(id); if (el && val) el.value = val; }
 
@@ -482,7 +527,19 @@ document.addEventListener("DOMContentLoaded", function () {
     "accessories": "Line accessories", "other": "Other / not sure yet"
   };
   var product = params.get("product");
-  if (product && productMap[product]) setVal("category", productMap[product]);
+  if (product && productMap[product]) {
+    setVal("category", productMap[product]);
+  } else if (product) {
+    // Detail-page slug, e.g. ?product=automatic-liquid-filling-machine
+    var machineName = product.replace(/-/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); })
+      .replace(/\bAnd\b/g, "and");
+    if (!params.get("machine")) setVal("machine", machineName);
+    if (/filling/.test(product) && /line/.test(product)) setVal("category", "Complete packaging line");
+    else if (/capping|sealing/.test(product)) setVal("category", "Capping machine");
+    else if (/labeling/.test(product)) setVal("category", "Labeling machine");
+    else if (/line/.test(product)) setVal("category", "Complete packaging line");
+    else if (/filling/.test(product)) setVal("category", "Filling machine");
+  }
   if (params.get("machine")) setVal("machine", params.get("machine"));
   if (params.get("request") === "fat-video") {
     setVal("message", "Please send me a FAT test video for this machine / line.");
@@ -508,45 +565,72 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   function validStep1() {
     var email = v("work-email"), wa = v("whatsapp");
-    var emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    var waOk = !wa || wa.replace(/\D/g, "").length >= 7;
-    var contactOk = (email && emailOk) || (wa && waOk);
     var ok = mark("name", !!v("name"));
+    ok = mark("company", !!v("company")) && ok;
+    ok = mark("work-email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+    ok = mark("whatsapp", !wa || wa.replace(/\D/g, "").length >= 7) && ok;
+    ok = mark("country", !!v("country")) && ok;
     ok = mark("category", !!v("category")) && ok;
-    mark("work-email", contactOk && emailOk);
-    mark("whatsapp", contactOk && waOk);
-    return ok && contactOk;
+    return ok;
+  }
+  function validStep2() {
+    // Product / Liquid Type is required before final submit (not to leave step 1).
+    return mark("material", !!v("material"));
+  }
+  function validAll() {
+    if (!validStep1()) { showStep(1); focusFirstInvalid(); return false; }
+    if (!validStep2()) { showStep(2); focusFirstInvalid(); return false; }
+    return true;
+  }
+  function focusFirstInvalid() {
+    var bad = document.querySelector(".form-step.active .field.invalid input, .form-step.active .field.invalid select, .form-step.active .field.invalid textarea");
+    if (bad) bad.focus();
   }
   var nextBtn = document.getElementById("rfq-next");
   if (nextBtn) nextBtn.addEventListener("click", function () { if (validStep1()) showStep(2); });
   var backBtn = document.getElementById("rfq-back");
   if (backBtn) backBtn.addEventListener("click", function () { showStep(1); });
 
-  function attribution() {
+  function sourcePage() {
     var landing = "";
     try { landing = sessionStorage.getItem("tvx_landing") || ""; } catch (e) {}
-    var src = params.get("source") || document.referrer || landing || window.location.pathname;
+    return params.get("source") || document.referrer || landing || window.location.pathname;
+  }
+  function utmString() {
+    var landing = "";
+    try { landing = sessionStorage.getItem("tvx_landing") || ""; } catch (e) {}
     var utm = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]
       .filter(function (k) { return params.get(k); })
       .map(function (k) { return k + "=" + params.get(k); }).join("&");
     if (!utm && landing.indexOf("utm_") > -1) utm = landing.split("?")[1] || "";
-    return "Source page: " + src + (utm ? "\nUTM: " + utm : "");
+    return utm;
   }
+  function attribution() {
+    var utm = utmString();
+    return "Source page: " + sourcePage() + (utm ? "\nUTM: " + utm : "");
+  }
+  function fillHiddenFields() {
+    setVal("rfq-source-page", sourcePage());
+    setVal("rfq-utm", utmString());
+  }
+  fillHiddenFields();
   function inquiryText() {
     var lines = [
       "Hello Tavenrox, I would like a line proposal and quotation.",
-      "Name / Company: " + (v("name") || "-"),
+      "Name: " + (v("name") || "-"),
+      "Company: " + (v("company") || "-"),
       "Work email: " + (v("work-email") || "-"),
       "WhatsApp: " + (v("whatsapp") || "-"),
+      "Country: " + (v("country") || "-"),
       "Product category: " + (v("category") || "-"),
       v("machine") ? "Machine / line of interest: " + v("machine") : "",
-      v("material") ? "Product / liquid type: " + v("material") : "",
+      "Product / liquid type: " + (v("material") || "-"),
+      v("filling-volume") ? "Filling volume: " + v("filling-volume") : "",
       v("capacity") ? "Target output: " + v("capacity") : "",
       v("bottle") ? "Bottle material / size: " + v("bottle") : "",
       v("capline") ? "Cap type: " + v("capline") : "",
-      v("country") ? "Country / voltage: " + v("country") : "",
-      v("timeline") ? "Expected timeline: " + v("timeline") : "",
-      v("message") ? "Message: " + v("message") : "",
+      v("timeline") ? "Expected purchase time: " + v("timeline") : "",
+      v("message") ? "Additional requirements: " + v("message") : "",
       attribution()
     ].filter(Boolean);
     return lines.join("\n");
@@ -554,16 +638,37 @@ document.addEventListener("DOMContentLoaded", function () {
   function isBot() { return !!v("company-website"); } // honeypot
   function finish() { setTimeout(function () { window.location.href = "thank-you.html"; }, 700); }
 
+  var rfqForm = document.getElementById("rfq-form");
+  if (rfqForm) {
+    var formStarted = false;
+    rfqForm.addEventListener("focusin", function () {
+      if (!formStarted) { formStarted = true; track("quote_form_start", {}); }
+    });
+    rfqForm.addEventListener("submit", function (e) {
+      if (isBot()) { e.preventDefault(); window.location.href = "thank-you.html"; return; }
+      if (!validAll()) { e.preventDefault(); return; }
+      fillHiddenFields();
+      if (!rfqForm.getAttribute("action")) {
+        // Zoho endpoint not configured yet: never fake success.
+        e.preventDefault();
+        var notice = document.getElementById("rfq-notice");
+        if (notice) { notice.hidden = false; notice.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      }
+      // With an action set, native POST goes to Zoho Forms, which redirects
+      // to thank-you.html?lead=zoho on success (generate_lead fires there).
+    });
+  }
+
   var waBtn = document.getElementById("send-whatsapp");
   if (waBtn) waBtn.addEventListener("click", function () {
-    if (!validStep1()) { showStep(1); return; }
+    if (!validAll()) return;
     if (isBot()) { window.location.href = "thank-you.html"; return; }
     window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(inquiryText()), "_blank");
     finish();
   });
   var mailBtn = document.getElementById("send-email");
   if (mailBtn) mailBtn.addEventListener("click", function () {
-    if (!validStep1()) { showStep(1); return; }
+    if (!validAll()) return;
     if (isBot()) { window.location.href = "thank-you.html"; return; }
     var a = document.createElement("a");
     a.href = "mailto:" + EMAIL + "?subject=" +
