@@ -641,8 +641,8 @@ document.addEventListener("DOMContentLoaded", function () {
     return "Source page: " + sourcePage() + (utm ? "\nUTM: " + utm : "");
   }
   function fillHiddenFields() {
-    setVal("rfq-source-page", sourcePage());
-    setVal("rfq-utm", utmString());
+    setVal("rfq-source-page", sourcePage().slice(0, 255));
+    setVal("rfq-utm", utmString().slice(0, 255));
   }
   fillHiddenFields();
   function inquiryText() {

@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy | TAVENROX</title>
-<meta name="description" content="Tavenrox privacy policy: inquiry details go to WhatsApp or email from your own app and are never stored on this website.">
+<meta name="description" content="Tavenrox privacy policy: quotation form submissions are stored in our Zoho Forms account so we can reply to your inquiry.">
 
 <meta property="og:title" content="Privacy Policy | TAVENROX">
 <meta property="og:site_name" content="Tavenrox">
-<meta property="og:description" content="Tavenrox privacy policy: inquiry details go to WhatsApp or email from your own app and are never stored on this website.">
+<meta property="og:description" content="Tavenrox privacy policy: quotation form submissions are stored in our Zoho Forms account so we can reply to your inquiry.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tavenrox.com/privacy.html">
 <meta property="og:url" content="https://tavenrox.com/privacy.html">
@@ -365,10 +365,11 @@ footer a:hover{color:#fff}
 <p>Last updated: 2026. This policy covers the Tavenrox website (tavenrox.com) and inquiries sent
 through it.</p>
 <h2>What we collect</h2>
-<p>This is a static website with no user accounts and no inquiry database. When you use the
-quotation form, your details are placed into a WhatsApp message or an email in your own app —
-nothing is submitted to or stored on this website. We receive only what you choose to send us:
-typically your name/company, work email or WhatsApp number, product category and production details.</p>
+<p>This website has no user accounts. When you submit the quotation form, your details are
+sent to and stored in our Zoho Forms account so we can reply to your inquiry; a notification is
+emailed to our sales team. If you choose WhatsApp or email instead, your details are placed into
+a message in your own app. We receive only what you choose to send us: typically your
+name/company, work email or WhatsApp number, product category and production details.</p>
 <h2>How we use it</h2>
 <ul><li>To reply to your inquiry with a machine configuration and quotation.</li>
 <li>To communicate about your order, delivery, commissioning and spare parts.</li>
@@ -551,8 +552,8 @@ document.addEventListener("DOMContentLoaded", function () {
     return "Source page: " + sourcePage() + (utm ? "\nUTM: " + utm : "");
   }
   function fillHiddenFields() {
-    setVal("rfq-source-page", sourcePage());
-    setVal("rfq-utm", utmString());
+    setVal("rfq-source-page", sourcePage().slice(0, 255));
+    setVal("rfq-utm", utmString().slice(0, 255));
   }
   fillHiddenFields();
   function inquiryText() {
