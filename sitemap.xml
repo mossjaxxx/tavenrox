@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tavenrox.com/index.html</loc></url>
+  <url><loc>https://tavenrox.com/</loc></url>
   <url><loc>https://tavenrox.com/products.html</loc></url>
   <url><loc>https://tavenrox.com/filling-machines.html</loc></url>
   <url><loc>https://tavenrox.com/capping-machines.html</loc></url>
   <url><loc>https://tavenrox.com/labeling-machines.html</loc></url>
   <url><loc>https://tavenrox.com/packaging-lines.html</loc></url>
+  <url><loc>https://tavenrox.com/solutions.html</loc></url>
+  <url><loc>https://tavenrox.com/factory-qc.html</loc></url>
+  <url><loc>https://tavenrox.com/case-studies.html</loc></url>
   <url><loc>https://tavenrox.com/about.html</loc></url>
   <url><loc>https://tavenrox.com/contact.html</loc></url>
+  <url><loc>https://tavenrox.com/privacy.html</loc></url>
+  <url><loc>https://tavenrox.com/terms.html</loc></url>
 </urlset>

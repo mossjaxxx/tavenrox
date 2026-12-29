@@ -1,14 +1,21 @@
 # TAVENROX Packaging Machinery
 
-Automatic filling machines, capping machines, labeling machines and complete packaging lines, configured per project.
+Turnkey filling, capping and labeling lines for liquid and viscous products. Automatic filling machines, capping machines, labeling machines, line accessories and complete packaging lines, configured per project.
+Factory: No. 1 Dongsheng Road, Chadong Village, Shiji Town, Panyu District, Guangzhou City, Guangdong Province, China
+Working hours: Mon–Sat 9:00–18:00 (UTC+8, Beijing time)
 Contact: jaxmo@tavenrox.com / WhatsApp +86 158 1185 4803
 
 ## Pages
-- index.html
-- products.html
-- filling-machines.html
-- capping-machines.html
-- labeling-machines.html
-- packaging-lines.html
-- about.html
-- contact.html
+- https://tavenrox.com/
+- https://tavenrox.com/products.html
+- https://tavenrox.com/filling-machines.html
+- https://tavenrox.com/capping-machines.html
+- https://tavenrox.com/labeling-machines.html
+- https://tavenrox.com/packaging-lines.html
+- https://tavenrox.com/solutions.html
+- https://tavenrox.com/factory-qc.html
+- https://tavenrox.com/case-studies.html
+- https://tavenrox.com/about.html
+- https://tavenrox.com/contact.html
+- https://tavenrox.com/privacy.html
+- https://tavenrox.com/terms.html

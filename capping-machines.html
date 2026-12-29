@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tavenrox | Capping Machines</title>
 <meta name="description" content="Automatic screw capping, press capping, pump-head capping and induction foil sealing machines, matched to your closure.">
+
 <meta property="og:title" content="Tavenrox | Capping Machines">
 <meta property="og:site_name" content="Tavenrox">
 <meta property="og:description" content="Automatic screw capping, press capping, pump-head capping and induction foil sealing machines, matched to your closure.">
@@ -283,6 +284,53 @@ footer a:hover{color:#fff}
  .hero-full .arrow{display:none}
  .slide-caption{display:none}
 }
+
+/* Blueprint 2026-12-29: dropdown nav, micro-fields, line flow, RFQ steps, FAQ/prose */
+.menu{align-items:center}
+.menu .has-sub{position:relative}
+.menu .has-sub>a::after{content:" ▾";font-size:11px}
+.menu .sub{position:absolute;top:100%;left:-14px;min-width:230px;background:#fff;border:1px solid var(--line);
+ border-radius:12px;box-shadow:var(--shadow);padding:10px;display:none;flex-direction:column;z-index:60}
+.menu .has-sub:hover .sub,.menu .has-sub:focus-within .sub{display:flex}
+.menu .sub a{padding:10px 12px;border:0;border-radius:8px;font-size:14px}
+.menu .sub a:hover{background:var(--soft)}
+.micro{border-top:1px solid var(--line);margin:4px 0 20px;padding-top:14px;display:grid;gap:9px}
+.micro div{display:grid;grid-template-columns:118px 1fr;gap:10px;font-size:13.5px}
+.micro dt{font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.05em;font-size:11.5px;padding-top:2px}
+.micro dd{color:var(--muted)}
+.line-flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-top:8px}
+.line-step{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 18px;text-align:center}
+.line-step b{display:block;color:var(--navy);margin-bottom:6px}
+.line-step span{color:var(--muted);font-size:13.5px}
+.line-arrow{align-self:center;padding:0 8px;color:var(--accent);font-weight:900;font-size:20px}
+.faq{display:grid;gap:18px;max-width:860px}
+.faq article{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.faq p{color:var(--muted);margin-top:8px}
+.prose{max-width:820px}
+.prose h2{font-size:26px;margin:34px 0 12px}
+.prose p,.prose li{color:var(--muted)}
+.prose ul{margin:10px 0 10px 20px}
+.form-step{display:none}
+.form-step.active{display:block}
+.step-indicator{display:flex;gap:10px;margin-bottom:24px;font-size:13px;font-weight:800;color:var(--muted)}
+.step-indicator span{padding:7px 14px;border-radius:999px;background:var(--soft)}
+.step-indicator span.on{background:var(--navy);color:#fff}
+.hp{position:absolute;left:-9999px;top:-9999px;height:1px;width:1px;overflow:hidden}
+.field .err{display:none;color:#b91c1c;font-size:13px;font-weight:600}
+.field.invalid input,.field.invalid select{border-color:#b91c1c}
+.field.invalid .err{display:block}
+.btn-link{background:none;border:0;color:#c2410c;font-weight:800;cursor:pointer;font:inherit;padding:14px 6px}
+@media(max-width:960px){
+ .menu .sub{position:static;display:flex;box-shadow:none;border:0;padding:0 0 6px 16px;min-width:0}
+ .menu .has-sub>a::after{content:""}
+}
+@media(max-width:620px){
+ .wa-float{right:14px;bottom:14px;padding:12px 18px;font-size:14px}
+ footer{padding-bottom:64px}
+ .line-arrow{transform:rotate(90deg);padding:6px 0;margin:0 auto}
+ .line-step{flex-basis:100%}
+ .micro div{grid-template-columns:1fr;gap:2px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TAVENROX","email":"jaxmo@tavenrox.com","telephone":"+86 158 1185 4803","description":"Automatic filling machines, capping machines, labeling machines and complete packaging lines."}</script>
 </head>
@@ -293,15 +341,12 @@ footer a:hover{color:#fff}
 </div></div>
 <header class="site"><div class="wrap nav">
 <a href="index.html" aria-label="Tavenrox home"><img class="logo-img" src="assets/img/logo.png" alt="TAVENROX Packaging Machinery" width="420" height="96"></a>
-<nav class="menu"><a href="index.html">Home</a>
-<a href="products.html">Products</a>
-<a href="filling-machines.html">Filling Machines</a>
-<a href="capping-machines.html" class=active>Capping Machines</a>
-<a href="labeling-machines.html">Labeling</a>
-<a href="packaging-lines.html">Packaging Lines</a>
-<a href="about.html">About</a>
+<nav class="menu"><span class="has-sub"><a href="products.html">Products</a><span class="sub"><a href="filling-machines.html">Filling Machines</a><a href="capping-machines.html">Capping Machines</a><a href="labeling-machines.html">Labeling Machines</a><a href="packaging-lines.html">Packaging Lines</a><a href="products.html#accessories">Accessories</a></span></span>
+<a href="solutions.html">Solutions</a>
+<a href="factory-qc.html">Factory & QC</a>
+<a href="case-studies.html">Case Studies</a>
 <a href="contact.html">Contact</a></nav>
-<a class="btn btn-quote nav-cta" href="contact.html">Get a Quote</a>
+<a class="btn btn-quote nav-cta" href="contact.html#rfq">Get a Quote</a>
 <button class="burger" aria-label="Menu">☰</button>
 </div></header>
 <main>
@@ -311,20 +356,48 @@ footer a:hover{color:#fff}
 <section><div class="wrap">
 <div class="tags"><span class="tag">Screw Capping</span><span class="tag">Press Capping</span><span class="tag">Pump Heads</span><span class="tag">Foil Sealing</span><span class="tag">Monoblock</span></div>
 <div class="grid grid-3"><article class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M8 4h8v4H8zM9 8v3h6V8M7 21v-6a5 5 0 0 1 10 0v6M4 21h16"/></svg></div>
-<h2 class="card-title">Automatic Screw Capping Machine</h2><p>For threaded caps on bottles and jars across food, chemical and pharma.</p><ul><li>Consistent capping torque</li><li>Automatic cap sorting &amp; feeding</li><li>Quick size changeover</li></ul><a class="btn btn-quote btn-sm" href="contact.html?machine=Automatic%20Screw%20Capping%20Machine" aria-label="Get a Quote for Automatic Screw Capping Machine">Get a Quote</a></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M8 4h8v4H8zM9 8v3h6V8M7 21v-6a5 5 0 0 1 10 0v6M4 21h16"/></svg></div>
-<h2 class="card-title">Pump-Head Capping Machine</h2><p>For pump dispensers, trigger sprayers and lotion pumps.</p><ul><li>Pump orientation handling</li><li>Gentle, damage-free capping</li></ul><a class="btn btn-quote btn-sm" href="contact.html?machine=Pump-Head%20Capping%20Machine" aria-label="Get a Quote for Pump-Head Capping Machine">Get a Quote</a></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M8 4h8v4H8zM9 8v3h6V8M7 21v-6a5 5 0 0 1 10 0v6M4 21h16"/></svg></div>
-<h2 class="card-title">Press Capping Machine</h2><p>For press-on caps and lids with controlled pressing force.</p><ul><li>Adjustable pressing pressure</li><li>Stable, repeatable sealing</li></ul><a class="btn btn-quote btn-sm" href="contact.html?machine=Press%20Capping%20Machine" aria-label="Get a Quote for Press Capping Machine">Get a Quote</a></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-<h2 class="card-title">Induction Foil Sealing Machine</h2><p>Tamper-evident aluminum foil sealing under the cap.</p><ul><li>Leak-proof, tamper-evident</li><li>Suitable for many container types</li></ul><a class="btn btn-quote btn-sm" href="contact.html?machine=Induction%20Sealing%20Machine" aria-label="Get a Quote for Induction Foil Sealing Machine">Get a Quote</a></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 17h18M5 17v-6h4v6M11 17V7h4v10M17 17v-4h3v4"/><circle cx="7" cy="20" r="1.4"/><circle cx="13" cy="20" r="1.4"/><circle cx="19" cy="20" r="1.4"/></svg></div>
+<h2 class="card-title">Automatic Screw Capping Machine</h2><p>For threaded caps on bottles and jars across food, chemical and pharma.</p><ul><li>Consistent capping torque</li><li>Automatic cap sorting &amp; feeding</li><li>Quick size changeover</li></ul><a class="btn btn-quote btn-sm" href="contact.html?product=capping&amp;machine=Automatic%20Screw%20Capping%20Machine#rfq" aria-label="Get a Quote for Automatic Screw Capping Machine">Get a Quote</a></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M8 4h8v4H8zM9 8v3h6V8M7 21v-6a5 5 0 0 1 10 0v6M4 21h16"/></svg></div>
+<h2 class="card-title">Pump-Head Capping Machine</h2><p>For pump dispensers, trigger sprayers and lotion pumps.</p><ul><li>Pump orientation handling</li><li>Gentle, damage-free capping</li></ul><a class="btn btn-quote btn-sm" href="contact.html?product=capping&amp;machine=Pump-Head%20Capping%20Machine#rfq" aria-label="Get a Quote for Pump-Head Capping Machine">Get a Quote</a></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M8 4h8v4H8zM9 8v3h6V8M7 21v-6a5 5 0 0 1 10 0v6M4 21h16"/></svg></div>
+<h2 class="card-title">Press Capping Machine</h2><p>For press-on caps and lids with controlled pressing force.</p><ul><li>Adjustable pressing pressure</li><li>Stable, repeatable sealing</li></ul><a class="btn btn-quote btn-sm" href="contact.html?product=capping&amp;machine=Press%20Capping%20Machine#rfq" aria-label="Get a Quote for Press Capping Machine">Get a Quote</a></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+<h2 class="card-title">Induction Foil Sealing Machine</h2><p>Tamper-evident aluminum foil sealing under the cap.</p><ul><li>Leak-proof, tamper-evident</li><li>Suitable for many container types</li></ul><a class="btn btn-quote btn-sm" href="contact.html?product=capping&amp;machine=Induction%20Sealing%20Machine#rfq" aria-label="Get a Quote for Induction Foil Sealing Machine">Get a Quote</a></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 17h18M5 17v-6h4v6M11 17V7h4v10M17 17v-4h3v4"/><circle cx="7" cy="20" r="1.4"/><circle cx="13" cy="20" r="1.4"/><circle cx="19" cy="20" r="1.4"/></svg></div>
 <h2 class="card-title">Filling &amp; Capping Monoblock</h2><p>Filling and capping combined in one compact machine.</p><ul><li>Space-saving layout</li><li>Synchronized operation</li></ul><a class="more" href="packaging-lines.html" aria-label="See packaging lines → Filling &amp; Capping Monoblock">See packaging lines →</a></article><article class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div>
-<h2 class="card-title">Custom Capping Solutions</h2><p>Special closures or containers engineered per project.</p><ul><li>Special cap handling</li><li>Line integration</li></ul><a class="more" href="contact.html?machine=Custom%20Capping%20Solution" aria-label="Discuss your project → Custom Capping Solutions">Discuss your project →</a></article></div>
+<h2 class="card-title">Custom Capping Solutions</h2><p>Special closures or containers engineered per project.</p><ul><li>Special cap handling</li><li>Line integration</li></ul><a class="more" href="contact.html?product=capping&amp;machine=Custom%20Capping%20Solution#rfq" aria-label="Discuss your project → Custom Capping Solutions">Discuss your project →</a></article></div>
 </div></section>
 <section class="soft"><div class="wrap">
 <div class="section-head"><div class="eyebrow">Configuration</div>
 <h2>Configured around your production</h2>
 <p>Final specifications are confirmed against your material, container and target output before quotation.</p></div>
 <table class="spec"><tr><th>Cap types</th><td>Screw caps · Press caps · Pump heads · Trigger sprayers · Foil seals</td></tr><tr><th>Containers</th><td>Plastic / glass bottles and jars</td></tr><tr><th>Speed</th><td>Matched to your filling line output</td></tr><tr><th>Torque / pressure</th><td>Adjustable per closure specification</td></tr><tr><th>Changeover</th><td>Tooling matched to your cap and bottle sizes</td></tr></table>
-<div style="margin-top:34px;display:flex;gap:16px;flex-wrap:wrap">
-<a class="btn btn-quote" href="contact.html?machine=Capping%20Machines">Get a Quote</a>
+<p class="note">Need the full parameter table for your configuration?
+<a class="more" href="contact.html?product=capping&amp;request=spec-sheet#rfq">Request the spec sheet (PDF)</a>
+— issued against your confirmed bottle, material and output.</p>
+</div></section>
+<section><div class="wrap"><div class="grid grid-2" style="align-items:start">
+<div><div class="eyebrow">Key Components</div>
+<h2 style="margin:14px 0 18px">What is inside the machine</h2>
+<ul class="checks"><li><b>Capping heads with adjustable torque / pressing force</b></li><li><b>Automatic cap sorting and feeding options</b></li><li><b>Bottle clamping matched to container shape</b></li><li><b>Change parts for your cap and bottle sizes</b></li></ul></div>
+<div><div class="eyebrow">Applicable Sizes</div>
+<h2 style="margin:14px 0 18px">Bottle, cap &amp; label sizes</h2>
+<p class="lead">Cap diameter, cap height and bottle neck finish are confirmed per project — send cap and bottle samples or drawings for exact tooling.</p>
+<p style="color:var(--muted);margin-top:14px">Send a photo or drawing of your container and closure —
+tooling and change parts are confirmed against your actual sizes before quotation.</p></div>
+</div></div></section>
+<section class="soft" id="fat"><div class="wrap">
+<div class="section-head"><div class="eyebrow">See It Run</div>
+<h2>FAT test video, before shipment</h2>
+<p>Every machine is tested before dispatch. Request a factory acceptance test (FAT) video of
+capping machines running with container parameters like yours, or join a live video inspection —
+see exactly what will be shipped to you.</p></div>
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<a class="btn btn-quote" href="contact.html?product=capping&amp;request=fat-video#rfq">Request FAT Test Video</a>
+<a class="btn btn-outline" href="factory-qc.html#fat">How FAT &amp; QC work</a>
+</div></div></section>
+<section><div class="wrap" style="text-align:center">
+<h2>Configured around your production</h2>
+<p class="lead" style="margin:18px auto 34px">Tell us your material, container and target output —
+the inquiry form is pre-filled for capping machines.</p>
+<div class="hero-actions" style="justify-content:center">
+<a class="btn btn-quote" href="contact.html?product=capping#rfq">Get a Quote</a>
 <a class="btn btn-outline" href="https://wa.me/8615811854803?text=Hello%20Tavenrox%2C%20I%20am%20interested%20in%20Capping%20Machines." target="_blank" rel="noopener">Ask on WhatsApp</a>
 </div></div></section>
 <section class="dark"><div class="wrap" style="text-align:center">
@@ -332,7 +405,7 @@ footer a:hover{color:#fff}
 <p class="lead" style="margin:18px auto 34px">Send your material, bottle type, filling volume and target capacity.
 We reply with a machine configuration and quotation — no obligation.</p>
 <div class="hero-actions" style="justify-content:center">
-<a class="btn btn-quote" href="contact.html">Get a Quote</a>
+<a class="btn btn-quote" href="contact.html#rfq">Request Line Proposal &amp; Quote</a>
 <a class="btn btn-ghost" href="https://wa.me/8615811854803" target="_blank" rel="noopener">Chat on WhatsApp</a>
 </div></div></section>
 </main>
@@ -344,23 +417,34 @@ We reply with a machine configuration and quotation — no obligation.</p>
 <li><a href="filling-machines.html">Filling Machines</a></li>
 <li><a href="capping-machines.html">Capping Machines</a></li>
 <li><a href="labeling-machines.html">Labeling Machines</a></li>
-<li><a href="packaging-lines.html">Packaging Lines</a></li></ul></div>
+<li><a href="packaging-lines.html">Packaging Lines</a></li>
+<li><a href="products.html#accessories">Accessories</a></li></ul></div>
 <div><p class="foot-title">Company</p><ul>
+<li><a href="solutions.html">Solutions by Industry</a></li>
+<li><a href="factory-qc.html">Factory &amp; QC</a></li>
+<li><a href="case-studies.html">Case Studies</a></li>
 <li><a href="about.html">About Tavenrox</a></li>
-<li><a href="products.html">All Products</a></li>
-<li><a href="contact.html">Contact &amp; Quote</a></li></ul></div>
+<li><a href="contact.html#rfq">Request a Quote</a></li></ul></div>
 <div><p class="foot-title">Contact</p><ul>
+<li>No. 1 Dongsheng Road, Chadong Village, Shiji Town, Panyu District, Guangzhou City, Guangdong Province, China</li>
+<li>Working hours: Mon–Sat 9:00–18:00 (UTC+8, Beijing time)</li>
 <li>Email: <a href="mailto:jaxmo@tavenrox.com">jaxmo@tavenrox.com</a></li>
-<li>WhatsApp / Tel: <a href="https://wa.me/8615811854803" target="_blank" rel="noopener">+86 158 1185 4803</a></li>
-<li>Send your material, bottle and target capacity — we reply with a configuration and quotation.</li></ul></div>
+<li>WhatsApp / Tel: <a href="https://wa.me/8615811854803" target="_blank" rel="noopener">+86 158 1185 4803</a></li></ul></div>
 </div>
 <div class="copy"><span>© <span id="year">2026</span> TAVENROX Packaging Machinery. All rights reserved.</span>
-<span>Filling · Capping · Labeling · Packaging Lines</span></div>
+<span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Use</a></span></div>
 </div></footer>
 <a class="wa-float" href="https://wa.me/8615811854803?text=Hello%20Tavenrox%2C%20I%20would%20like%20a%20quotation%20for%20packaging%20machinery." target="_blank" rel="noopener">💬 WhatsApp Us</a>
 <script>// Tavenrox site scripts — inquiry goes straight to WhatsApp / email, no backend needed (GitHub Pages).
 var WA_NUMBER = "8615811854803";
 var EMAIL = "jaxmo@tavenrox.com";
+
+// Remember landing page + UTM for inquiry attribution (session only, nothing stored server-side).
+try {
+  if (!sessionStorage.getItem("tvx_landing")) {
+    sessionStorage.setItem("tvx_landing", window.location.pathname + window.location.search);
+  }
+} catch (e) {}
 
 document.addEventListener("DOMContentLoaded", function () {
   var burger = document.querySelector(".burger");
@@ -370,39 +454,106 @@ document.addEventListener("DOMContentLoaded", function () {
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  // Pre-fill machine field from ?machine= links on product pages
   var params = new URLSearchParams(window.location.search);
-  var machine = params.get("machine");
-  var machineField = document.getElementById("machine");
-  if (machine && machineField) machineField.value = machine;
+  function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+  function setVal(id, val) { var el = document.getElementById(id); if (el && val) el.value = val; }
 
+  // Pre-select product category from ?product= (legacy ?machine= still supported)
+  var productMap = {
+    "filling": "Filling machine", "capping": "Capping machine",
+    "labeling": "Labeling machine", "packaging-lines": "Complete packaging line",
+    "accessories": "Line accessories", "other": "Other / not sure yet"
+  };
+  var product = params.get("product");
+  if (product && productMap[product]) setVal("category", productMap[product]);
+  if (params.get("machine")) setVal("machine", params.get("machine"));
+  if (params.get("request") === "fat-video") {
+    setVal("message", "Please send me a FAT test video for this machine / line.");
+  } else if (params.get("request") === "spec-sheet") {
+    setVal("message", "Please send me the spec sheet (PDF) for this machine / line.");
+  }
+
+  // Two-step RFQ form
+  var step1 = document.getElementById("rfq-step-1");
+  var step2 = document.getElementById("rfq-step-2");
+  function showStep(n) {
+    if (!step1 || !step2) return;
+    step1.classList.toggle("active", n === 1);
+    step2.classList.toggle("active", n === 2);
+    var i1 = document.getElementById("step-ind-1"), i2 = document.getElementById("step-ind-2");
+    if (i1) i1.classList.toggle("on", n === 1);
+    if (i2) i2.classList.toggle("on", n === 2);
+  }
+  function mark(id, ok) {
+    var el = document.getElementById(id);
+    if (el && el.closest(".field")) el.closest(".field").classList.toggle("invalid", !ok);
+    return ok;
+  }
+  function validStep1() {
+    var email = v("work-email"), wa = v("whatsapp");
+    var emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    var waOk = !wa || wa.replace(/\D/g, "").length >= 7;
+    var contactOk = (email && emailOk) || (wa && waOk);
+    var ok = mark("name", !!v("name"));
+    ok = mark("category", !!v("category")) && ok;
+    mark("work-email", contactOk && emailOk);
+    mark("whatsapp", contactOk && waOk);
+    return ok && contactOk;
+  }
+  var nextBtn = document.getElementById("rfq-next");
+  if (nextBtn) nextBtn.addEventListener("click", function () { if (validStep1()) showStep(2); });
+  var backBtn = document.getElementById("rfq-back");
+  if (backBtn) backBtn.addEventListener("click", function () { showStep(1); });
+
+  function attribution() {
+    var landing = "";
+    try { landing = sessionStorage.getItem("tvx_landing") || ""; } catch (e) {}
+    var src = params.get("source") || document.referrer || landing || window.location.pathname;
+    var utm = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]
+      .filter(function (k) { return params.get(k); })
+      .map(function (k) { return k + "=" + params.get(k); }).join("&");
+    if (!utm && landing.indexOf("utm_") > -1) utm = landing.split("?")[1] || "";
+    return "Source page: " + src + (utm ? "\nUTM: " + utm : "");
+  }
   function inquiryText() {
-    function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
     var lines = [
-      "Hello Tavenrox, I would like a quotation.",
-      "Machine: " + (v("machine") || "-"),
-      "Product / material: " + (v("material") || "-"),
-      "Bottle / container: " + (v("bottle") || "-"),
-      "Filling volume: " + (v("volume") || "-"),
-      "Target capacity: " + (v("capacity") || "-"),
-      "Cap type / line needs: " + (v("capline") || "-"),
-      "Destination country: " + (v("country") || "-"),
-      "Name: " + (v("name") || "-"),
-      "Contact: " + (v("contact") || "-"),
-      v("message") ? "Message: " + v("message") : ""
+      "Hello Tavenrox, I would like a line proposal and quotation.",
+      "Name / Company: " + (v("name") || "-"),
+      "Work email: " + (v("work-email") || "-"),
+      "WhatsApp: " + (v("whatsapp") || "-"),
+      "Product category: " + (v("category") || "-"),
+      v("machine") ? "Machine / line of interest: " + v("machine") : "",
+      v("material") ? "Product / liquid type: " + v("material") : "",
+      v("capacity") ? "Target output: " + v("capacity") : "",
+      v("bottle") ? "Bottle material / size: " + v("bottle") : "",
+      v("capline") ? "Cap type: " + v("capline") : "",
+      v("country") ? "Country / voltage: " + v("country") : "",
+      v("timeline") ? "Expected timeline: " + v("timeline") : "",
+      v("message") ? "Message: " + v("message") : "",
+      attribution()
     ].filter(Boolean);
     return lines.join("\n");
   }
+  function isBot() { return !!v("company-website"); } // honeypot
+  function finish() { setTimeout(function () { window.location.href = "thank-you.html"; }, 700); }
 
   var waBtn = document.getElementById("send-whatsapp");
   if (waBtn) waBtn.addEventListener("click", function () {
+    if (!validStep1()) { showStep(1); return; }
+    if (isBot()) { window.location.href = "thank-you.html"; return; }
     window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(inquiryText()), "_blank");
+    finish();
   });
   var mailBtn = document.getElementById("send-email");
   if (mailBtn) mailBtn.addEventListener("click", function () {
-    window.location.href = "mailto:" + EMAIL + "?subject=" +
-      encodeURIComponent("Quotation request — Tavenrox packaging machinery") +
+    if (!validStep1()) { showStep(1); return; }
+    if (isBot()) { window.location.href = "thank-you.html"; return; }
+    var a = document.createElement("a");
+    a.href = "mailto:" + EMAIL + "?subject=" +
+      encodeURIComponent("Line proposal & quotation request — Tavenrox") +
       "&body=" + encodeURIComponent(inquiryText());
+    document.body.appendChild(a); a.click(); a.remove();
+    finish();
   });
 });
 
