@@ -339,6 +339,19 @@ footer a:hover{color:#fff}
 .hero-full .sub span{display:block;margin-top:10px}
 #rfq-notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:12px 14px;font-size:14px}
 .field.invalid textarea{border-color:#b91c1c}
+
+/* Checklist 2026-12-30: email float stacked above WhatsApp float; trust bar */
+.email-float{position:fixed;right:22px;bottom:88px;z-index:60;background:var(--navy,#0b2a4a);color:#fff;font-weight:800;padding:13px 22px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.28);display:flex;gap:9px;align-items:center}
+.email-float:hover{transform:translateY(-2px)}
+.trust-bar{padding:44px 0}
+@media(max-width:960px){
+ .email-float{right:14px;bottom:62px;padding:9px 13px;font-size:13px;opacity:.95}
+ main{padding-bottom:120px}
+}
+@media(max-width:620px){
+ .email-float{right:14px;bottom:68px;padding:10px 16px;font-size:14px}
+ footer{padding-bottom:118px}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "TAVENROX", "url": "https://tavenrox.com/", "email": "jaxmo@tavenrox.com", "telephone": "+86 158 1185 4803", "address": "No. 1 Dongsheng Road, Chadong Village, Shiji Town, Panyu District, Guangzhou City, Guangdong Province, China", "description": "Automatic filling machines, capping machines, labeling machines and complete packaging lines."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tavenrox.com/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://tavenrox.com/products.html"}, {"@type": "ListItem", "position": 3, "name": "Packaging Lines", "item": "https://tavenrox.com/packaging-lines.html"}, {"@type": "ListItem", "position": 4, "name": "Automatic Bottle Filling and Capping Line", "item": "https://tavenrox.com/automatic-bottle-filling-capping-line.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this line include labeling?", "acceptedAnswer": {"@type": "Answer", "text": "No, this configuration covers filling and capping only. It suits pre-labeled bottles or separate labeling, and a labeling station can be added downstream now or in a later phase."}}, {"@type": "Question", "name": "Which cap types can the capper handle?", "acceptedAnswer": {"@type": "Answer", "text": "Screw caps, press-on caps, pumps, sprayers and flip-top closures can all be considered. Send cap samples or drawings so we can confirm the sorting and application method in the quotation."}}, {"@type": "Question", "name": "How do bottles enter the line?", "acceptedAnswer": {"@type": "Answer", "text": "Bottles can be loaded manually onto the conveyor or fed automatically from an unscrambling machine. We recommend an infeed method based on your target output and bottle format."}}, {"@type": "Question", "name": "Can one line fill different products?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with suitable cleaning procedures and change parts, the same line can run several products and bottle sizes. Share your product range so materials and changeover needs are specified correctly."}}]}</script>
 </head>
@@ -350,7 +363,7 @@ footer a:hover{color:#fff}
 <header class="site"><div class="wrap nav">
 <a href="index.html" aria-label="Tavenrox home"><img class="logo-img" src="assets/img/logo.png" alt="TAVENROX Packaging Machinery" width="420" height="96"></a>
 <nav class="menu"><span class="has-sub"><a href="products.html">Products</a><span class="sub"><a href="filling-machines.html">Filling Machines</a><a href="capping-machines.html">Capping Machines</a><a href="labeling-machines.html">Labeling Machines</a><a href="packaging-lines.html">Packaging Lines</a><a href="products.html#accessories">Accessories</a></span></span>
-<a href="solutions.html">Solutions</a>
+<span class="has-sub"><a href="solutions.html">Solutions by Industry</a><span class="sub"><a href="solutions.html">All Industries</a><a href="food-beverage-filling-solutions.html">Food & Beverage</a><a href="pharmaceutical-filling-solutions.html">Pharmaceutical</a><a href="cosmetic-filling-solutions.html">Cosmetics & Daily Chemicals</a><a href="chemical-filling-solutions.html">Chemical & Agrochemical</a></span></span>
 <a href="factory-qc.html">Factory & QC</a>
 <a href="case-studies.html">Case Studies</a>
 <a href="contact.html">Contact</a></nav>
@@ -392,6 +405,9 @@ your material, container and target output for the full parameter table of your 
 <p class="note">Want the parameter table for your configuration?
 <a class="more" href="contact.html?product=automatic-bottle-filling-capping-line&amp;request=spec-sheet#rfq">Request the spec sheet (PDF)</a>
 or <a class="more" href="contact.html?product=automatic-bottle-filling-capping-line&amp;request=fat-video#rfq">request a FAT test video</a>.</p>
+<div style="margin-top:26px;display:flex;gap:16px;flex-wrap:wrap">
+<a class="btn btn-outline" href="assets/tavenrox-brochure.pdf" download>Download PDF Brochure</a>
+</div>
 </div></section>
 <section class="soft"><div class="wrap">
 <div class="grid grid-3">
@@ -448,16 +464,19 @@ We reply with a machine configuration and quotation — no obligation.</p>
 <li><a href="factory-qc.html">Factory &amp; QC</a></li>
 <li><a href="case-studies.html">Case Studies</a></li>
 <li><a href="about.html">About Tavenrox</a></li>
+<li><a href="service-support.html">Service &amp; Support</a></li>
 <li><a href="contact.html#rfq">Request a Quote</a></li></ul></div>
 <div><p class="foot-title">Contact</p><ul>
-<li>No. 1 Dongsheng Road, Chadong Village, Shiji Town, Panyu District, Guangzhou City, Guangdong Province, China</li>
+<li>No. 1 Dongsheng Road, Chadong Village, Shiji Town, Panyu District, Guangzhou City, Guangdong Province, China (<a href="https://www.google.com/maps/search/?api=1&query=No.%201%20Dongsheng%20Road%2C%20Chadong%20Village%2C%20Shiji%20Town%2C%20Panyu%20District%2C%20Guangzhou%20City%2C%20Guangdong%20Province%2C%20China" target="_blank" rel="noopener">View on Google Maps</a>)</li>
 <li>Working hours: Mon–Sat 9:00–18:00 (UTC+8, Beijing time)</li>
+<li>We reply within 12-24 hours.</li>
 <li>Email: <a href="mailto:jaxmo@tavenrox.com">jaxmo@tavenrox.com</a></li>
 <li>WhatsApp / Tel: <a href="https://wa.me/8615811854803" target="_blank" rel="noopener">+86 158 1185 4803</a></li></ul></div>
 </div>
 <div class="copy"><span>© <span id="year">2026</span> TAVENROX Packaging Machinery. All rights reserved.</span>
 <span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Use</a></span></div>
 </div></footer>
+<a class="email-float" href="mailto:jaxmo@tavenrox.com?subject=Packaging%20machinery%20inquiry" title="Email jaxmo@tavenrox.com — send your bottle photo for a free line layout" aria-label="Email jaxmo@tavenrox.com — send your bottle photo for a free line layout">✉ Email Us</a>
 <a class="wa-float" href="https://wa.me/8615811854803?text=Hello%20Tavenrox%2C%20I%20would%20like%20a%20quotation%20for%20packaging%20machinery." target="_blank" rel="noopener">💬 WhatsApp Us</a>
 <script>// Tavenrox site scripts — RFQ form posts to Zoho Forms when configured (see build.py);
 // WhatsApp / email remain as secondary routes. GA4 events via dataLayer/gtag helper.
@@ -551,23 +570,37 @@ document.addEventListener("DOMContentLoaded", function () {
     if (el && el.closest(".field")) el.closest(".field").classList.toggle("invalid", !ok);
     return ok;
   }
+  // Required (2026-12-30, matches Zoho): Name, Work Email, WhatsApp / Phone,
+  // Requirement, bottle / product photo. Everything else is optional.
   function validStep1() {
     var email = v("work-email"), wa = v("whatsapp");
     var ok = mark("name", !!v("name"));
-    ok = mark("company", !!v("company")) && ok;
     ok = mark("work-email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
-    ok = mark("whatsapp", !wa || wa.replace(/\D/g, "").length >= 7) && ok;
-    ok = mark("country", !!v("country")) && ok;
-    ok = mark("category", !!v("category")) && ok;
+    ok = mark("whatsapp", wa.replace(/\D/g, "").length >= 7) && ok;
     return ok;
   }
-  function validStep2() {
-    // Product / Liquid Type is required before final submit (not to leave step 1).
-    return mark("material", !!v("material"));
+  function validPhoto() {
+    var input = document.getElementById("bottle-photo");
+    var err = document.getElementById("bottle-photo-err");
+    var file = input && input.files && input.files[0];
+    if (!file) {
+      if (err) err.textContent = "Please attach a photo of your bottle or product.";
+      return mark("bottle-photo", false);
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      if (err) err.textContent = "That photo is over 20MB — please attach a smaller image.";
+      return mark("bottle-photo", false);
+    }
+    return mark("bottle-photo", true);
   }
-  function validAll() {
+  function validStep2(requirePhoto) {
+    var ok = mark("message", !!v("message"));
+    if (requirePhoto) ok = validPhoto() && ok;
+    return ok;
+  }
+  function validAll(requirePhoto) {
     if (!validStep1()) { showStep(1); focusFirstInvalid(); return false; }
-    if (!validStep2()) { showStep(2); focusFirstInvalid(); return false; }
+    if (!validStep2(requirePhoto)) { showStep(2); focusFirstInvalid(); return false; }
     return true;
   }
   function focusFirstInvalid() {
@@ -602,7 +635,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setVal("rfq-utm", utmString().slice(0, 255));
   }
   fillHiddenFields();
-  function inquiryText() {
+  function inquiryText(photoNote) {
     var lines = [
       "Hello Tavenrox, I would like a line proposal and quotation.",
       "Name: " + (v("name") || "-"),
@@ -618,7 +651,8 @@ document.addEventListener("DOMContentLoaded", function () {
       v("bottle") ? "Bottle material / size: " + v("bottle") : "",
       v("capline") ? "Cap type: " + v("capline") : "",
       v("timeline") ? "Expected purchase time: " + v("timeline") : "",
-      v("message") ? "Additional requirements: " + v("message") : "",
+      v("message") ? "Requirement: " + v("message") : "",
+      photoNote || "",
       attribution()
     ].filter(Boolean);
     return lines.join("\n");
@@ -634,7 +668,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     rfqForm.addEventListener("submit", function (e) {
       if (isBot()) { e.preventDefault(); window.location.href = "thank-you.html"; return; }
-      if (!validAll()) { e.preventDefault(); return; }
+      if (!validAll(true)) { e.preventDefault(); return; }
       fillHiddenFields();
       if (!rfqForm.getAttribute("action")) {
         // Zoho endpoint not configured yet: never fake success.
@@ -649,19 +683,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var waBtn = document.getElementById("send-whatsapp");
   if (waBtn) waBtn.addEventListener("click", function () {
-    if (!validAll()) return;
+    if (!validAll(false)) return;
     if (isBot()) { window.location.href = "thank-you.html"; return; }
-    window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(inquiryText()), "_blank");
+    window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(inquiryText("Bottle / product photo: I will send it in this chat.")), "_blank");
     finish();
   });
   var mailBtn = document.getElementById("send-email");
   if (mailBtn) mailBtn.addEventListener("click", function () {
-    if (!validAll()) return;
+    if (!validAll(false)) return;
     if (isBot()) { window.location.href = "thank-you.html"; return; }
     var a = document.createElement("a");
     a.href = "mailto:" + EMAIL + "?subject=" +
       encodeURIComponent("Line proposal & quotation request — Tavenrox") +
-      "&body=" + encodeURIComponent(inquiryText());
+      "&body=" + encodeURIComponent(inquiryText("Bottle / product photo: attached to this email / to follow."));
     document.body.appendChild(a); a.click(); a.remove();
     finish();
   });
